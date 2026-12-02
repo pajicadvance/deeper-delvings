@@ -11,10 +11,5 @@ public class FabricLoaderUtil implements MultiLoaderUtil {
     public boolean isModLoaded(String modId) {
         return FabricLoader.getInstance().isModLoaded(modId);
     }
-
-    @Override
-    public boolean isDevEnv() {
-        return FabricLoader.getInstance().isDevelopmentEnvironment();
-    }
 }
 //?}

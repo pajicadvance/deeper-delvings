@@ -12,11 +12,20 @@ import me.pajic.deeper_delvings.item.ModItems;
 import me.pajic.deeper_delvings.mixin.entity.SpawnPlacementsInvoker;
 import me.pajic.deeper_delvings.pack.ModDataPacks;
 import me.pajic.deeper_delvings.worldgen.ModStructures;
+import me.pajic.deeper_delvings.worldgen.bonuschest.BonusChestPlacement;
+import me.pajic.deeper_delvings.worldgen.dungeon.NetherDungeonFeature;
+import me.pajic.deeper_delvings.worldgen.dungeon.NetherDungeonType;
+import me.pajic.deeper_delvings.worldgen.ore.OreSizeOverride;
+import me.pajic.deeper_delvings.worldgen.spawnrate.SpawnMultiplierOverride;
+import me.pajic.deeper_delvings.worldgen.spawnrate.SpawnRateMultipliers;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.biome.v1.BiomeModificationContext;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
+import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.fabricmc.fabric.api.biome.v1.ModificationPhase;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.fabric.api.event.registry.DynamicRegistries;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
 import net.fabricmc.fabric.api.resource.v1.pack.PackActivationType;
@@ -44,9 +53,26 @@ public class FabricEntrypoint implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		ModBlocks.register((key, block) -> Registry.register(BuiltInRegistries.BLOCK, key, block));
-		ModEntities.register((key, type) -> Registry.register(BuiltInRegistries.ENTITY_TYPE, key, type));
+		ModEntities.register((key, type) ->
+                Registry.register(BuiltInRegistries.ENTITY_TYPE, key, type)
+        );
 		ModItems.register((key, item) -> Registry.register(BuiltInRegistries.ITEM, key, item));
-		ModStructures.register((key, type) -> Registry.register(BuiltInRegistries.STRUCTURE_TYPE, key, type));
+		ModStructures.register((key, type) ->
+                Registry.register(BuiltInRegistries.STRUCTURE_TYPE, key, type)
+        );
+		//? if >=26.3 {
+		NetherDungeonFeature.register((key, codec) ->
+                Registry.register(BuiltInRegistries.FEATURE_TYPE, key, codec)
+        );
+		//?} else {
+		/*NetherDungeonFeature.register((key, feature) -> Registry.register(BuiltInRegistries.FEATURE, key, feature));
+		*///?}
+
+		for (NetherDungeonType type : NetherDungeonType.values()) {
+			BiomeModifications.addFeature(
+					BiomeSelectors.includeByKey(type.biome()), type.step(), type.placedFeature()
+			);
+		}
 
 		FabricDefaultAttributeRegistry.register(ModEntities.FIERY_SPIDER, CaveSpider.createCaveSpider());
 		SpawnPlacementsInvoker.dd$callRegister(
@@ -73,9 +99,13 @@ public class FabricEntrypoint implements ModInitializer {
 					//~ if <26.2 'EntityTypes.SPIDER' -> 'EntityType.SPIDER'
 					spawns.removeSpawnsOfEntityType(EntityTypes.SPIDER);
 					//? if >=26.3 {
-					spiders.forEach(spider -> spawns.addSpawn(ModEntities.FIERY_SPIDER, spider.weight(), spider.value().count()));
+					spiders.forEach(spider -> spawns.addSpawn(
+                            ModEntities.FIERY_SPIDER, spider.weight(), spider.value().count()
+                    ));
 					//?} else {
-					/*spiders.forEach(spider -> spawns.addSpawn(MobCategory.MONSTER, FierySpiderSpawns.replace(spider.value()), spider.weight()));
+					/*spiders.forEach(spider -> spawns.addSpawn(
+					        MobCategory.MONSTER, FierySpiderSpawns.replace(spider.value()), spider.weight()
+                    ));
 					*///?}
 				}
 		);
@@ -85,10 +115,12 @@ public class FabricEntrypoint implements ModInitializer {
 				DeeperDelvings.id(pack.id()),
 				container,
 				Component.literal(pack.name()),
-				PackActivationType.ALWAYS_ENABLED
+				pack.optional() ? PackActivationType.DEFAULT_ENABLED : PackActivationType.ALWAYS_ENABLED
 		));
-
-		DeeperDelvings.onInitialize();
+		DynamicRegistries.register(BonusChestPlacement.REGISTRY, BonusChestPlacement.CODEC);
+		DynamicRegistries.register(OreSizeOverride.REGISTRY, OreSizeOverride.CODEC);
+		DynamicRegistries.register(SpawnMultiplierOverride.REGISTRY, SpawnMultiplierOverride.CODEC);
+		ServerLifecycleEvents.SERVER_STARTING.register(server -> SpawnRateMultipliers.loadOverrides(server.registryAccess()));
 	}
 }
 //?}

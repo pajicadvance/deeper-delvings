@@ -8,5 +8,5 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 public interface MineShaftPieceAccessor {
 
     @Accessor("type")
-    MineshaftStructure.Type dd$getType();
+    MineshaftStructure.Type dd$callGetType();
 }

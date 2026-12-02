@@ -1,1 +1,12 @@
-- Initial release.
+- Added Nether dungeons, with a unique variant for each Nether biome:
+  - Nether wastes: Nether brick rooms built into the netherrack next to caves, with a Fiery Spider spawner, and a configurable chance for the spawner to be replaced with a blaze spawner.
+  - Soul sand valleys: Fossil ribcages resting on the valley floor, with a skeleton spawner, and a configurable chance for the spawner to be replaced with a wither skeleton spawner.
+  - Basalt deltas: Rings of basalt columns around a shallow lava pool, with a magma cube spawner on a magma block in the middle.
+  - Crimson forests: Giant crimson fungi with a thick trunk and a hoglin spawner room inside the cap.
+  - Warped forests: Giant warped fungi with a thick trunk and an enderman spawner room inside the cap.
+- Nether dungeon chests use a shared Nether dungeon loot table, with an extra biome-themed pool in soul sand valley, basalt delta, crimson forest and warped forest dungeons.
+- Added config options to toggle each Nether dungeon variant and to adjust the blaze and wither skeleton spawner chances.
+- Nether dungeons are affected by the dungeon spawn multiplier.
+- Bonus chests are now data driven, so data packs can add bonus chests to any structure. The woodland mansion and ocean monument configs moved to built-in data packs that are enabled by default when their config option is on.
+- Per-ore size multiplier overrides are now data driven and removed from the config, so data packs can set multipliers for any ore. Overrides can now target block tags and other dimensions.
+- Per-variant dungeon and mineshaft spawn multiplier overrides are now data driven and removed from the config, so data packs can set multipliers for any structure. Overrides can now target tags and any placed feature or structure set.

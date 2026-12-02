@@ -33,6 +33,6 @@ public class MineShaftRoomMixin {
             CallbackInfo ci
     ) {
         StructurePiece room = (StructurePiece) (Object) this;
-        if (StructureGenUtil.isNetherMineshaftPiece(room)) StructureGenUtil.placeLavaPoolShaft(level, chunkBB, room.getBoundingBox(), ((MineShaftPieceAccessor) room).dd$getType().getWoodState());
+        if (StructureGenUtil.isNetherMineshaftPiece(room)) StructureGenUtil.placeLavaPoolShaft(level, chunkBB, room.getBoundingBox(), ((MineShaftPieceAccessor) room).dd$callGetType().getWoodState());
     }
 }

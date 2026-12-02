@@ -17,7 +17,12 @@ public class MappedRegistryMixin<T> {
             method = "register(Lnet/minecraft/resources/ResourceKey;Ljava/lang/Object;Lnet/minecraft/core/RegistrationInfo;)Lnet/minecraft/core/Holder$Reference;",
             at = @At("RETURN")
     )
-    private void applySpawnRateMultipliers(ResourceKey<T> key, T value, RegistrationInfo registrationInfo, CallbackInfoReturnable<Holder.Reference<T>> cir) {
+    private void applySpawnRateMultipliers(
+            ResourceKey<T> key,
+            T value,
+            RegistrationInfo registrationInfo,
+            CallbackInfoReturnable<Holder.Reference<T>> cir
+    ) {
         SpawnRateMultipliers.onEntryRegistered(key, value);
     }
 }

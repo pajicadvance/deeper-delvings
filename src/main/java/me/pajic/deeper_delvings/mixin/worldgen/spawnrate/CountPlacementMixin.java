@@ -19,7 +19,7 @@ public class CountPlacementMixin implements SpawnRateScalable {
     @Unique private @Nullable Supplier<Float> dd$spawnRateMultiplier;
 
     @Override
-    public void deeper_delvings$setSpawnRateMultiplier(Supplier<Float> multiplier) {
+    public void dd$setSpawnRateMultiplier(Supplier<Float> multiplier) {
         dd$spawnRateMultiplier = multiplier;
     }
 
@@ -28,6 +28,8 @@ public class CountPlacementMixin implements SpawnRateScalable {
             at = @At("RETURN")
     )
     private int scaleCount(int original, @Local(argsOnly = true, name = "random") RandomSource random) {
-        return dd$spawnRateMultiplier == null ? original : SpawnRateMultipliers.scaleCount(original, dd$spawnRateMultiplier.get(), random);
+        return dd$spawnRateMultiplier == null ? original : SpawnRateMultipliers.scaleCount(
+                original, dd$spawnRateMultiplier.get(), random
+        );
     }
 }

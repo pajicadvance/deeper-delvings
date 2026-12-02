@@ -1,0 +1,10 @@
+{
+  "structures": "minecraft:mansion",
+  "floor_blocks": [
+    "minecraft:birch_planks",
+    "minecraft:oak_planks",
+    "minecraft:bookshelf"
+  ],
+  "chance": 0.0039,
+  "loot_table": "deeper_delvings:chests/woodland_mansion"
+}

@@ -30,7 +30,9 @@ import net.minecraft.world.level.storage.loot.LootTable;
 
 public class DeepslateMineshaftDecorator {
 
-    public static final ResourceKey<LootTable> LOOT_TABLE = ResourceKey.create(Registries.LOOT_TABLE, DeeperDelvings.id("chests/deepslate_mineshaft"));
+    public static final ResourceKey<LootTable> LOOT_TABLE = ResourceKey.create(
+            Registries.LOOT_TABLE, DeeperDelvings.id("chests/deepslate_mineshaft")
+    );
     private static final boolean WALL_LANTERNS_LOADED = MultiLoaderUtil.INSTANCE.isModLoaded("walllanterns");
     private static final Identifier WALL_LANTERN = Identifier.fromNamespaceAndPath("walllanterns", "wall_lantern");
     private static final float ACTIVATOR_RAIL_CHANCE = 0.03F;
@@ -64,14 +66,30 @@ public class DeepslateMineshaftDecorator {
         return Blocks.ACTIVATOR_RAIL.defaultBlockState().setValue(PoweredRailBlock.SHAPE, rail.getValue(RailBlock.SHAPE));
     }
 
-    public static void powerActivatorRail(StructurePiece piece, WorldGenLevel level, BoundingBox chunkBB, RandomSource random, int x, int y, int z, BlockState activatorRail) {
+    public static void powerActivatorRail(
+            StructurePiece piece,
+            WorldGenLevel level,
+            BoundingBox chunkBB,
+            RandomSource random,
+            int x, int y, int z,
+            BlockState activatorRail
+    ) {
         StructurePieceAccessor accessor = (StructurePieceAccessor) piece;
-        if (accessor.dd$callGetBlock(level, x, y, z, chunkBB).is(Blocks.ACTIVATOR_RAIL) && placeRedstoneTorch(accessor, level, chunkBB, random, x, y, z)) {
+        if (
+                accessor.dd$callGetBlock(level, x, y, z, chunkBB).is(Blocks.ACTIVATOR_RAIL) &&
+                placeRedstoneTorch(accessor, level, chunkBB, random, x, y, z)
+        ) {
             accessor.dd$callPlaceBlock(level, activatorRail.setValue(PoweredRailBlock.POWERED, true), x, y, z, chunkBB);
         }
     }
 
-    public static void maybeSpawnTntMinecart(StructurePiece piece, WorldGenLevel level, BoundingBox chunkBB, RandomSource random, int x, int y, int z) {
+    public static void maybeSpawnTntMinecart(
+            StructurePiece piece,
+            WorldGenLevel level,
+            BoundingBox chunkBB,
+            RandomSource random,
+            int x, int y, int z
+    ) {
         StructurePieceAccessor accessor = (StructurePieceAccessor) piece;
         if (!accessor.dd$callGetBlock(level, x, y, z, chunkBB).is(Blocks.RAIL) || random.nextFloat() >= TNT_MINECART_CHANCE) return;
         //~ if <26.2 'EntityTypes.TNT_MINECART' -> 'EntityType.TNT_MINECART'
@@ -82,7 +100,13 @@ public class DeepslateMineshaftDecorator {
         level.addFreshEntity(minecart);
     }
 
-    private static boolean placeRedstoneTorch(StructurePieceAccessor accessor, WorldGenLevel level, BoundingBox chunkBB, RandomSource random, int x, int y, int z) {
+    private static boolean placeRedstoneTorch(
+            StructurePieceAccessor accessor,
+            WorldGenLevel level,
+            BoundingBox chunkBB,
+            RandomSource random,
+            int x, int y, int z
+    ) {
         int first = random.nextBoolean() ? -1 : 1;
         for (int side : new int[]{first, -first}) {
             BlockPos pos = accessor.dd$callGetWorldPos(x + side, y, z);

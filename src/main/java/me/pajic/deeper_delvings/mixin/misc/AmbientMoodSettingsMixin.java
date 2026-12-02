@@ -14,6 +14,7 @@ public class AmbientMoodSettingsMixin {
             at = @At("RETURN")
     )
     private int modifyCaveAmbientSoundFrequency(int original) {
-        return (Object) this == AmbientMoodSettings.LEGACY_CAVE_SETTINGS ? DeeperDelvings.CONFIG.misc.caveAmbientSoundFrequency.get() : original;
+        return (Object) this == AmbientMoodSettings.LEGACY_CAVE_SETTINGS ?
+                DeeperDelvings.CONFIG.misc.caveAmbientSoundFrequency.get() : original;
     }
 }

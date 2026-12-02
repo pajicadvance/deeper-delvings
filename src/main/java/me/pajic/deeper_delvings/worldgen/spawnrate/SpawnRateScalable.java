@@ -4,5 +4,5 @@ import java.util.function.Supplier;
 
 public interface SpawnRateScalable {
 
-    void deeper_delvings$setSpawnRateMultiplier(Supplier<Float> multiplier);
+    void dd$setSpawnRateMultiplier(Supplier<Float> multiplier);
 }

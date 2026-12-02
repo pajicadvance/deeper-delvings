@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "minecraft:nether_wastes",
+  "features": "deeper_delvings:nether_wastes_dungeon",
+  "step": "underground_structures"
+}

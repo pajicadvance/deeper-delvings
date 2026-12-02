@@ -25,7 +25,7 @@ public class AbstractSpreadingStructurePlacementMixin implements SpawnRateScalab
     @Unique private @Nullable Supplier<Float> dd$spawnRateMultiplier;
 
     @Override
-    public void deeper_delvings$setSpawnRateMultiplier(Supplier<Float> multiplier) {
+    public void dd$setSpawnRateMultiplier(Supplier<Float> multiplier) {
         dd$spawnRateMultiplier = multiplier;
     }
 

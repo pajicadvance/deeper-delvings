@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "minecraft:soul_sand_valley",
+  "features": "deeper_delvings:soul_sand_valley_dungeon",
+  "step": "vegetal_decoration"
+}

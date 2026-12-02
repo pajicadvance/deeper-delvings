@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "minecraft:warped_forest",
+  "features": "deeper_delvings:warped_forest_dungeon",
+  "step": "vegetal_decoration"
+}

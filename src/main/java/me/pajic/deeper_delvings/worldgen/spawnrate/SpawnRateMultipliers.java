@@ -1,11 +1,10 @@
 package me.pajic.deeper_delvings.worldgen.spawnrate;
 
 import com.google.common.base.Suppliers;
-import me.fzzyhmstrs.fzzy_config.validation.collection.ValidatedMap;
 import me.pajic.deeper_delvings.DeeperDelvings;
-import me.pajic.deeper_delvings.config.SpawnMultiplierOverride;
+import me.pajic.deeper_delvings.worldgen.dungeon.NetherDungeonFeature;
+import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.levelgen.feature.MonsterRoomFeature;
@@ -19,6 +18,8 @@ import net.minecraft.world.level.levelgen.structure.placement.AbstractSpreadingS
 /*import net.minecraft.world.level.levelgen.structure.placement.StructurePlacement;
 *///?}
 
+import java.util.IdentityHashMap;
+import java.util.Map;
 import java.util.function.BooleanSupplier;
 import java.util.function.Supplier;
 
@@ -26,29 +27,46 @@ public class SpawnRateMultipliers {
 
     public static boolean isDungeon(PlacedFeature feature) {
         //? if >=26.3 {
-        return feature.feature().value() instanceof MonsterRoomFeature;
+        return feature.feature().value() instanceof MonsterRoomFeature ||
+                feature.feature().value() instanceof NetherDungeonFeature;
         //?} else {
-        /*return feature.feature().value().feature() instanceof MonsterRoomFeature;
+        /*return feature.feature().value().feature() instanceof MonsterRoomFeature ||
+                feature.feature().value().feature() instanceof NetherDungeonFeature;
         *///?}
     }
 
     public static boolean isMineshaftSet(StructureSet structureSet) {
-        return structureSet.structures().stream().anyMatch(entry -> entry.structure().value() instanceof MineshaftStructure);
+        return structureSet.structures().stream().anyMatch(entry ->
+                entry.structure().value() instanceof MineshaftStructure
+        );
+    }
+
+    private static volatile Map<Object, Float> overrides = Map.of();
+
+    public static void loadOverrides(RegistryAccess registryAccess) {
+        Map<Object, Float> loaded = new IdentityHashMap<>();
+        registryAccess.lookup(SpawnMultiplierOverride.REGISTRY).ifPresent(registry -> registry.forEach(override -> {
+            override.placedFeatures().ifPresent(features -> features.forEach(holder ->
+                    loaded.put(holder.value(), override.multiplier())
+            ));
+            override.structureSets().ifPresent(sets -> sets.forEach(holder ->
+                    loaded.put(holder.value(), override.multiplier())
+            ));
+        }));
+        overrides = loaded;
     }
 
     public static void onEntryRegistered(ResourceKey<?> key, Object value) {
-        Identifier id = key.identifier();
         if (key.isFor(Registries.PLACED_FEATURE)) {
             PlacedFeature feature = (PlacedFeature) value;
             Supplier<Float> multiplier = multiplier(
-                    id,
+                    feature,
                     () -> isDungeon(feature),
-                    DeeperDelvings.CONFIG.structureSpawnMultipliers.dungeonChanceOverrides,
                     DeeperDelvings.CONFIG.structureSpawnMultipliers.dungeonChanceMult
             );
             feature.placement().forEach(modifier -> {
                 if (modifier instanceof CountPlacement) {
-                    ((SpawnRateScalable) modifier).deeper_delvings$setSpawnRateMultiplier(multiplier);
+                    ((SpawnRateScalable) modifier).dd$setSpawnRateMultiplier(multiplier);
                 }
             });
         } else if (key.isFor(Registries.STRUCTURE_SET)) {
@@ -58,21 +76,20 @@ public class SpawnRateMultipliers {
             //?} else {
             /*if (structureSet.placement() instanceof StructurePlacement placement) {
             *///?}
-                ((SpawnRateScalable) placement).deeper_delvings$setSpawnRateMultiplier(multiplier(
-                        id,
+                ((SpawnRateScalable) placement).dd$setSpawnRateMultiplier(multiplier(
+                        structureSet,
                         () -> isMineshaftSet(structureSet),
-                        DeeperDelvings.CONFIG.structureSpawnMultipliers.mineshaftChanceOverrides,
                         DeeperDelvings.CONFIG.structureSpawnMultipliers.mineshaftChanceMult
                 ));
             }
         }
     }
 
-    private static Supplier<Float> multiplier(Identifier id, BooleanSupplier isVariant, ValidatedMap<Identifier, SpawnMultiplierOverride> overrides, Supplier<Float> global) {
+    private static Supplier<Float> multiplier(Object target, BooleanSupplier isVariant, Supplier<Float> global) {
         Supplier<Boolean> variant = Suppliers.memoize(isVariant::getAsBoolean);
         return () -> {
-            SpawnMultiplierOverride override = overrides.get().get(id);
-            if (override != null) return override.multiplier.get();
+            Float override = overrides.get(target);
+            if (override != null) return override;
             return variant.get() ? global.get() : 1F;
         };
     }

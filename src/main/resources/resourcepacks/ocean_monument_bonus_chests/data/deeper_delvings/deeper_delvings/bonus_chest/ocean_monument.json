@@ -1,0 +1,10 @@
+{
+  "structures": "minecraft:monument",
+  "floor_blocks": [
+    "minecraft:prismarine",
+    "minecraft:prismarine_bricks"
+  ],
+  "space_blocks": "#deeper_delvings:ocean_monument_bonus_chest_space",
+  "chance": 0.0025,
+  "loot_table": "deeper_delvings:chests/ocean_monument"
+}
