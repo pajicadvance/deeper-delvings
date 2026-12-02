@@ -21,6 +21,7 @@ public class FungusDungeon {
     private static final float CAP_HEIGHT = 8.0F;
     private static final float ROOM_RADIUS = 6.0F;
     private static final float ROOM_HEIGHT = 6.5F;
+    private static final float FOLIAGE_RADIUS = 4.0F;
     private static final int SKIRT_DEPTH = 2;
     private static final int OPENING_HEIGHT = 3;
 
@@ -103,6 +104,8 @@ public class FungusDungeon {
             }
         }
 
+        decorateRoom(level, random, floor, nylium.defaultBlockState(), openingAngles, crimson);
+
         for (BlockPos offset : skirtEdge) {
             if (random.nextInt(crimson ? 3 : 8) != 0) continue;
             if (crimson) {
@@ -147,6 +150,32 @@ public class FungusDungeon {
             if (along > ROOM_RADIUS - 2 && Math.abs(across) <= 1.2F) return true;
         }
         return false;
+    }
+
+    private static void decorateRoom(
+            WorldGenLevel level, RandomSource random, BlockPos floor, BlockState nylium, float[] openingAngles, boolean crimson
+    ) {
+        BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+        int roomRadius = (int) ROOM_RADIUS;
+        for (int dx = -roomRadius; dx <= roomRadius; dx++) {
+            for (int dz = -roomRadius; dz <= roomRadius; dz++) {
+                float horizontalSq = dx * dx + dz * dz;
+                if (horizontalSq < FOLIAGE_RADIUS * FOLIAGE_RADIUS) continue;
+                if (horizontalSq / (ROOM_RADIUS * ROOM_RADIUS) + 1 / (ROOM_HEIGHT * ROOM_HEIGHT) > 1) continue;
+                if (random.nextInt(4) == 0) continue;
+                NetherDungeonUtil.set(level, pos.setWithOffset(floor, dx, 0, dz), nylium);
+                if (isInOpening(dx, dz, openingAngles) || random.nextInt(2) == 0) continue;
+                pos.move(Direction.UP);
+                if (level.getBlockState(pos).isAir()) level.setBlock(pos, foliage(random, crimson), 2);
+            }
+        }
+    }
+
+    private static BlockState foliage(RandomSource random, boolean crimson) {
+        int roll = random.nextInt(10);
+        if (crimson) return (roll < 7 ? Blocks.CRIMSON_ROOTS : Blocks.CRIMSON_FUNGUS).defaultBlockState();
+        if (roll < 5) return Blocks.WARPED_ROOTS.defaultBlockState();
+        return (roll < 8 ? Blocks.NETHER_SPROUTS : Blocks.WARPED_FUNGUS).defaultBlockState();
     }
 
     private static void hangWeepingVines(WorldGenLevel level, BlockPos.MutableBlockPos pos, int length) {

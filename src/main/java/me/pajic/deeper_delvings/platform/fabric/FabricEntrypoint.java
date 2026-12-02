@@ -15,6 +15,7 @@ import me.pajic.deeper_delvings.worldgen.ModStructures;
 import me.pajic.deeper_delvings.worldgen.bonuschest.BonusChestPlacement;
 import me.pajic.deeper_delvings.worldgen.dungeon.NetherDungeonFeature;
 import me.pajic.deeper_delvings.worldgen.dungeon.NetherDungeonType;
+import me.pajic.deeper_delvings.worldgen.placement.SpreadFilter;
 import me.pajic.deeper_delvings.worldgen.ore.OreSizeOverride;
 import me.pajic.deeper_delvings.worldgen.spawnrate.SpawnMultiplierOverride;
 import me.pajic.deeper_delvings.worldgen.spawnrate.SpawnRateMultipliers;
@@ -67,6 +68,9 @@ public class FabricEntrypoint implements ModInitializer {
 		//?} else {
 		/*NetherDungeonFeature.register((key, feature) -> Registry.register(BuiltInRegistries.FEATURE, key, feature));
 		*///?}
+		SpreadFilter.register((key, type) ->
+                Registry.register(BuiltInRegistries.PLACEMENT_MODIFIER_TYPE, key, type)
+        );
 
 		for (NetherDungeonType type : NetherDungeonType.values()) {
 			BiomeModifications.addFeature(

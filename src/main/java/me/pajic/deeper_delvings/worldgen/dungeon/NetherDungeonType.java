@@ -3,9 +3,11 @@ package me.pajic.deeper_delvings.worldgen.dungeon;
 import me.pajic.deeper_delvings.DeeperDelvings;
 import me.pajic.deeper_delvings.entity.ModEntities;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.SectionPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EntityType;
 //~ if <26.2 'entity.EntityTypes;' -> 'entity.EntityType;'
@@ -18,22 +20,24 @@ import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.minecraft.world.level.storage.loot.LootTable;
 
 public enum NetherDungeonType {
-    NETHER_WASTES("nether_wastes", Biomes.NETHER_WASTES, GenerationStep.Decoration.UNDERGROUND_STRUCTURES, NetherWastesDungeon::place),
-    SOUL_SAND_VALLEY("soul_sand_valley", Biomes.SOUL_SAND_VALLEY, GenerationStep.Decoration.VEGETAL_DECORATION, SoulSandValleyDungeon::place),
-    BASALT_DELTAS("basalt_deltas", Biomes.BASALT_DELTAS, GenerationStep.Decoration.VEGETAL_DECORATION, BasaltDeltasDungeon::place),
-    CRIMSON_FOREST("crimson_forest", Biomes.CRIMSON_FOREST, GenerationStep.Decoration.VEGETAL_DECORATION, FungusDungeon::place),
-    WARPED_FOREST("warped_forest", Biomes.WARPED_FOREST, GenerationStep.Decoration.VEGETAL_DECORATION, FungusDungeon::place);
+    NETHER_WASTES("nether_wastes", Biomes.NETHER_WASTES, GenerationStep.Decoration.UNDERGROUND_STRUCTURES, NetherWastesDungeon::place, 1),
+    SOUL_SAND_VALLEY("soul_sand_valley", Biomes.SOUL_SAND_VALLEY, GenerationStep.Decoration.VEGETAL_DECORATION, SoulSandValleyDungeon::place, 12),
+    BASALT_DELTAS("basalt_deltas", Biomes.BASALT_DELTAS, GenerationStep.Decoration.VEGETAL_DECORATION, BasaltDeltasDungeon::place, 24),
+    CRIMSON_FOREST("crimson_forest", Biomes.CRIMSON_FOREST, GenerationStep.Decoration.VEGETAL_DECORATION, FungusDungeon::place, 12),
+    WARPED_FOREST("warped_forest", Biomes.WARPED_FOREST, GenerationStep.Decoration.VEGETAL_DECORATION, FungusDungeon::place, 12);
 
     private final String name;
     private final ResourceKey<Biome> biome;
     private final GenerationStep.Decoration step;
     private final Generator generator;
+    private final int attempts;
 
-    NetherDungeonType(String name, ResourceKey<Biome> biome, GenerationStep.Decoration step, Generator generator) {
+    NetherDungeonType(String name, ResourceKey<Biome> biome, GenerationStep.Decoration step, Generator generator, int attempts) {
         this.name = name;
         this.biome = biome;
         this.step = step;
         this.generator = generator;
+        this.attempts = attempts;
     }
 
     public Identifier id() {
@@ -88,7 +92,19 @@ public enum NetherDungeonType {
     }
 
     public boolean place(WorldGenLevel level, RandomSource random, BlockPos origin) {
-        return isEnabled() && generator.place(level, random, origin, this);
+        if (!isEnabled()) return false;
+        int chunkX = SectionPos.blockToSectionCoord(origin.getX());
+        int chunkZ = SectionPos.blockToSectionCoord(origin.getZ());
+        for (int attempt = 0; attempt < attempts; attempt++) {
+            BlockPos pos = attempt == 0 ? origin : new BlockPos(
+                    SectionPos.sectionToBlockCoord(chunkX, random.nextInt(16)),
+                    Mth.randomBetweenInclusive(random, level.getSeaLevel() + 1, NetherDungeonUtil.ceilingY(level)),
+                    SectionPos.sectionToBlockCoord(chunkZ, random.nextInt(16))
+            );
+            if (attempt > 0 && !level.getBiome(pos).is(biome)) continue;
+            if (generator.place(level, random, pos, this)) return true;
+        }
+        return false;
     }
 
     @FunctionalInterface

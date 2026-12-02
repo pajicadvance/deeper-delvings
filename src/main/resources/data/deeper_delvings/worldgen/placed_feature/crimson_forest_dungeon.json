@@ -2,8 +2,10 @@
   "feature": "deeper_delvings:crimson_forest_dungeon",
   "placement": [
     {
-      "type": "minecraft:rarity_filter",
-      "chance": 3
+      "type": "deeper_delvings:spread",
+      "spacing": 8,
+      "separation": 3,
+      "salt": 1739285021
     },
     {
       "type": "minecraft:count",
@@ -20,7 +22,7 @@
           "absolute": 32
         },
         "max_inclusive": {
-          "below_top": 2
+          "absolute": 120
         }
       }
     },

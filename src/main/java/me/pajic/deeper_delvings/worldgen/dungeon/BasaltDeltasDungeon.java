@@ -23,8 +23,8 @@ public class BasaltDeltasDungeon {
         if (!NetherDungeonUtil.scanToFloor(level, scan, pos -> NetherDungeonUtil.isSturdyFloor(level, pos))) return false;
         BlockPos origin = scan.immutable();
         if (NetherDungeonUtil.hasSpawnerNearby(level, origin, 10)) return false;
-        if (NetherDungeonUtil.diskRatio(level, origin, OUTER_RADIUS, -1, -1, NetherDungeonUtil::isFloorBlock) < 0.85F) return false;
-        if (NetherDungeonUtil.diskRatio(level, origin, OUTER_RADIUS, 0, CLEAR_HEIGHT, BlockState::isAir) < 0.8F) return false;
+        if (NetherDungeonUtil.diskRatio(level, origin, OUTER_RADIUS, -1, -1, NetherDungeonUtil::isFloorBlock) < 0.75F) return false;
+        if (NetherDungeonUtil.diskRatio(level, origin, OUTER_RADIUS, 0, CLEAR_HEIGHT, BlockState::isAir) < 0.6F) return false;
 
         BlockState basalt = NetherDungeonUtil.pillar(Blocks.BASALT.defaultBlockState(), Direction.Axis.Y);
         BlockState rim = Blocks.POLISHED_BLACKSTONE.defaultBlockState();

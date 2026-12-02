@@ -12,6 +12,7 @@ import me.pajic.deeper_delvings.worldgen.ModStructures;
 import me.pajic.deeper_delvings.worldgen.bonuschest.BonusChestPlacement;
 import me.pajic.deeper_delvings.worldgen.dungeon.NetherDungeonFeature;
 import me.pajic.deeper_delvings.worldgen.ore.OreSizeOverride;
+import me.pajic.deeper_delvings.worldgen.placement.SpreadFilter;
 import me.pajic.deeper_delvings.worldgen.spawnrate.SpawnMultiplierOverride;
 import me.pajic.deeper_delvings.worldgen.spawnrate.SpawnRateMultipliers;
 import net.minecraft.core.registries.Registries;
@@ -56,6 +57,7 @@ public class NeoforgeEntrypoint {
 		//?} else {
 		/^event.register(Registries.FEATURE, helper -> NetherDungeonFeature.register(helper::register));
 		^///?}
+		event.register(Registries.PLACEMENT_MODIFIER_TYPE, helper -> SpreadFilter.register(helper::register));
 		event.register(NeoForgeRegistries.Keys.BIOME_MODIFIER_SERIALIZERS, helper ->
 				helper.register(DeeperDelvings.id("fiery_spider_spawns"), FierySpiderBiomeModifier.CODEC)
 		);

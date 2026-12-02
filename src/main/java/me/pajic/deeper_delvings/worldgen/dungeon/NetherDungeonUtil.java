@@ -34,11 +34,17 @@ public class NetherDungeonUtil {
 
     public static boolean scanToFloor(WorldGenLevel level, BlockPos.MutableBlockPos pos, Predicate<BlockPos> floor) {
         int seaLevel = level.getSeaLevel();
+        int ceiling = ceilingY(level);
+        if (pos.getY() > ceiling) pos.setY(ceiling);
         while (pos.getY() > seaLevel) {
             if (level.getBlockState(pos).isAir() && floor.test(pos.below())) return true;
             pos.move(Direction.DOWN);
         }
         return false;
+    }
+
+    public static int ceilingY(WorldGenLevel level) {
+        return level.getMinY() + level.dimensionType().logicalHeight() - 1;
     }
 
     public static float diskRatio(

@@ -2,6 +2,12 @@
   "feature": "deeper_delvings:basalt_deltas_dungeon",
   "placement": [
     {
+      "type": "deeper_delvings:spread",
+      "spacing": 6,
+      "separation": 2,
+      "salt": 1204587163
+    },
+    {
       "type": "minecraft:count",
       "count": 1
     },
@@ -16,7 +22,7 @@
           "absolute": 32
         },
         "max_inclusive": {
-          "below_top": 2
+          "absolute": 120
         }
       }
     },
