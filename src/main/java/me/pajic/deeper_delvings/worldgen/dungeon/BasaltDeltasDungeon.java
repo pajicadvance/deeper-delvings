@@ -66,7 +66,7 @@ public class BasaltDeltasDungeon {
             }
         }
 
-        NetherDungeonUtil.placeSpawner(level, origin, type.spawnerMob(random), random);
+        NetherDungeonUtil.placeSpawner(level, origin, type.spawnerMob(random));
         int chests = 1 + random.nextInt(2);
         for (int i = 0; i < chests && !chestSpots.isEmpty(); i++) {
             BlockPos offset = chestSpots.remove(random.nextInt(chestSpots.size()));

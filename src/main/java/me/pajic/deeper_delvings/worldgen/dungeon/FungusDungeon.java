@@ -126,7 +126,7 @@ public class FungusDungeon {
         }
 
         BlockPos spawner = floor.above();
-        NetherDungeonUtil.placeSpawner(level, spawner, type.spawnerMob(random), random);
+        NetherDungeonUtil.placeSpawner(level, spawner, type.spawnerMob(random));
         int chests = 1 + random.nextInt(2);
         for (int i = 0; i < chests; i++) {
             float angle = firstAngle + Mth.PI / openings + i * Mth.TWO_PI / openings;

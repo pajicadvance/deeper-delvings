@@ -78,7 +78,7 @@ public class NetherWastesDungeon {
             }
         }
 
-        NetherDungeonUtil.placeSpawner(level, origin, type.spawnerMob(random), random);
+        NetherDungeonUtil.placeSpawner(level, origin, type.spawnerMob(random));
         return true;
     }
 }

@@ -1,12 +1,17 @@
 package me.pajic.deeper_delvings.worldgen.dungeon;
 
+import me.pajic.deeper_delvings.mixin.worldgen.dungeon.BaseSpawnerAccessor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.util.InclusiveRange;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.RandomizableContainer;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.level.SpawnData;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ChestBlock;
@@ -16,9 +21,14 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.StructurePiece;
 import net.minecraft.world.level.storage.loot.LootTable;
 
+import java.util.Optional;
 import java.util.function.Predicate;
 
 public class NetherDungeonUtil {
+
+    private static final SpawnData.CustomSpawnRules ANY_LIGHT = new SpawnData.CustomSpawnRules(
+            new InclusiveRange<>(0, 15), new InclusiveRange<>(0, 15)
+    );
 
     public static void set(WorldGenLevel level, BlockPos pos, BlockState state) {
         if (!level.getBlockState(pos).is(BlockTags.FEATURES_CANNOT_REPLACE)) level.setBlock(pos, state, 2);
@@ -83,9 +93,14 @@ public class NetherDungeonUtil {
         return state.isSolid() || state.is(Blocks.LAVA);
     }
 
-    public static void placeSpawner(WorldGenLevel level, BlockPos pos, EntityType<?> type, RandomSource random) {
+    public static void placeSpawner(WorldGenLevel level, BlockPos pos, EntityType<?> type) {
         level.setBlock(pos, Blocks.SPAWNER.defaultBlockState(), 2);
-        if (level.getBlockEntity(pos) instanceof SpawnerBlockEntity spawner) spawner.setEntityId(type, random);
+        if (!(level.getBlockEntity(pos) instanceof SpawnerBlockEntity spawner)) return;
+        CompoundTag entity = new CompoundTag();
+        entity.putString("id", BuiltInRegistries.ENTITY_TYPE.getKey(type).toString());
+        ((BaseSpawnerAccessor) spawner.getSpawner()).dd$setNextSpawnData(new SpawnData(
+                entity, Optional.of(ANY_LIGHT), Optional.empty()
+        ));
     }
 
     public static void placeChest(

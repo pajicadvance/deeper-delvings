@@ -34,7 +34,7 @@ Crimson and warped mineshafts generate underneath the lava sea in crimson and wa
 
 Each Nether biome has its own dungeon, with a spawner matching the biome and chests holding shared Nether dungeon loot plus a biome-themed extra pool.
 - Nether wastes: Nether brick rooms built into the netherrack next to caves, with a Fiery Spider spawner, and a configurable chance for the spawner to be replaced with a blaze spawner.
-- Soul sand valleys: Fossil ribcages resting on the valley floor, with a skeleton spawner, and a configurable chance for the spawner to be replaced with a wither skeleton spawner.
+- Soul sand valleys: Partly decayed fossils resting on the valley floor, shaped as a ribcage, a spine arch, a giant skull or scattered bones, with a skeleton spawner, and a configurable chance for the spawner to be replaced with a wither skeleton spawner.
 - Basalt deltas: Rings of basalt columns around a shallow lava pool, with a magma cube spawner on a magma block in the middle.
 - Crimson forests: Giant crimson fungi with a thick trunk and a hoglin spawner room inside the cap.
 - Warped forests: Giant warped fungi with a thick trunk and an enderman spawner room inside the cap.
