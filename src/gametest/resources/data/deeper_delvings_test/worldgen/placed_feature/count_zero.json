@@ -1,0 +1,9 @@
+{
+  "feature": "deeper_delvings_test:marker",
+  "placement": [
+    {
+      "type": "minecraft:count",
+      "count": 4
+    }
+  ]
+}

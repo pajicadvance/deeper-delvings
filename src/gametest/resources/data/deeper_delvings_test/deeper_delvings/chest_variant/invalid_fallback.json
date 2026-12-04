@@ -1,0 +1,6 @@
+{
+  "loot_tables": [
+    "deeper_delvings_test:chests/invalid"
+  ],
+  "chest": "deeper_delvings:golden_chest"
+}

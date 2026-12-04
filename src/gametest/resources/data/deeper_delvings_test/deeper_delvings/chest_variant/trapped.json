@@ -1,0 +1,7 @@
+{
+  "loot_tables": [
+    "deeper_delvings_test:chests/trapped"
+  ],
+  "replace": "minecraft:trapped_chest",
+  "chest": "deeper_delvings:mossy_chest"
+}

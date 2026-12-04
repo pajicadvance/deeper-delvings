@@ -1,0 +1,13 @@
+{
+  "structures": "minecraft:desert_pyramid",
+  "floor_blocks": [
+    "minecraft:sandstone",
+    "minecraft:cut_sandstone",
+    "minecraft:chiseled_sandstone",
+    "minecraft:orange_terracotta",
+    "minecraft:blue_terracotta"
+  ],
+  "chance": 1.0,
+  "loot_table": "deeper_delvings_test:chests/bonus",
+  "chest_block": "deeper_delvings:golden_chest"
+}

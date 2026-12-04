@@ -34,6 +34,7 @@ import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
 import net.neoforged.neoforge.event.server.ServerAboutToStartEvent;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 //? if >=26.3 {
+import net.neoforged.neoforge.registries.DataPackRegistriesHooks;
 import net.neoforged.neoforge.registries.NewDatapackRegistryEvent;
 //?} else {
 /^import net.neoforged.neoforge.registries.DataPackRegistryEvent;
@@ -114,6 +115,8 @@ public class NeoforgeEntrypoint {
 	//? if >=26.3 {
 	@SubscribeEvent
 	private static void onNewDatapackRegistry(NewDatapackRegistryEvent event) {
+        // prevent mod config from triggering a class init loop
+		DataPackRegistriesHooks.isWorldRegistry(Registries.BIOME);
 		ModDataRegistries.register(event::worldRegistry);
 	}
 	//?} else {

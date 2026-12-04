@@ -1,0 +1,6 @@
+{
+  "loot_tables": [
+    "deeper_delvings_test:chests/minecart"
+  ],
+  "minecart": "deeper_delvings:crimson_chest_minecart"
+}

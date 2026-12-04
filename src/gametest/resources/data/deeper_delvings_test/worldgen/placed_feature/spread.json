@@ -1,0 +1,11 @@
+{
+  "feature": "deeper_delvings_test:marker",
+  "placement": [
+    {
+      "type": "deeper_delvings:spread",
+      "spacing": 4,
+      "separation": 1,
+      "salt": 12345
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "structures": "minecraft:swamp_hut",
+  "loot_tables": [
+    "deeper_delvings_test:chests/swamp"
+  ],
+  "chest": "deeper_delvings:golden_chest"
+}

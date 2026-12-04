@@ -1,0 +1,7 @@
+{
+  "loot_tables": [
+    "deeper_delvings_test:chests/hopper"
+  ],
+  "replace_minecarts": "minecraft:hopper_minecart",
+  "minecart": "deeper_delvings:warped_chest_minecart"
+}

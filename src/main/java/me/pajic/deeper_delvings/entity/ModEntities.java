@@ -31,15 +31,12 @@ public class ModEntities {
                     .fireImmune()
     );
 
-    public static final EntityType<ModChestMinecart> CRIMSON_CHEST_MINECART = create(
-            "crimson_chest_minecart", chestMinecart(() -> ModBlocks.CRIMSON_CHEST, () -> ModItems.CRIMSON_CHEST_MINECART)
-    );
-    public static final EntityType<ModChestMinecart> WARPED_CHEST_MINECART = create(
-            "warped_chest_minecart", chestMinecart(() -> ModBlocks.WARPED_CHEST, () -> ModItems.WARPED_CHEST_MINECART)
-    );
-    public static final EntityType<ModChestMinecart> DEEPSLATE_CHEST_MINECART = create(
-            "deepslate_chest_minecart", chestMinecart(() -> ModBlocks.DEEPSLATE_CHEST, () -> ModItems.DEEPSLATE_CHEST_MINECART)
-    );
+    public static final EntityType<ModChestMinecart> CRIMSON_CHEST_MINECART = create("crimson_chest_minecart",
+            chestMinecart(() -> ModBlocks.CRIMSON_CHEST, () -> ModItems.CRIMSON_CHEST_MINECART));
+    public static final EntityType<ModChestMinecart> WARPED_CHEST_MINECART = create("warped_chest_minecart",
+            chestMinecart(() -> ModBlocks.WARPED_CHEST, () -> ModItems.WARPED_CHEST_MINECART));
+    public static final EntityType<ModChestMinecart> DEEPSLATE_CHEST_MINECART = create("deepslate_chest_minecart",
+            chestMinecart(() -> ModBlocks.DEEPSLATE_CHEST, () -> ModItems.DEEPSLATE_CHEST_MINECART));
     public static final List<EntityType<ModChestMinecart>> CHEST_MINECARTS = List.of(
             CRIMSON_CHEST_MINECART, WARPED_CHEST_MINECART, DEEPSLATE_CHEST_MINECART
     );

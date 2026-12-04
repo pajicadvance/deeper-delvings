@@ -1,0 +1,7 @@
+{
+  "loot_tables": [
+    "deeper_delvings_test:chests/priority"
+  ],
+  "chest": "deeper_delvings:deepslate_chest",
+  "priority": 2000
+}

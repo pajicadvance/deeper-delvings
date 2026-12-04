@@ -113,7 +113,31 @@ dependencies {
     runtimeDeps.forEach { it.declare("modRuntimeOnly") }
 }
 
+val gametest: SourceSet = sourceSets.create("gametest") {
+    compileClasspath += sourceSets.main.get().compileClasspath + sourceSets.main.get().output
+    runtimeClasspath += sourceSets.main.get().runtimeClasspath + sourceSets.main.get().output
+}
+
 loom {
+    mods {
+        register(property("mod.id") as String) {
+            sourceSet(sourceSets.main.get())
+        }
+        register("${property("mod.id")}_gametest") {
+            sourceSet(gametest)
+        }
+    }
+
+    runs {
+        register("gameTest") {
+            server()
+            configName = "Game Test"
+            source(gametest)
+            property("fabric-api.gametest")
+            property("fabric-api.gametest.report-file", layout.buildDirectory.file("gametest/report.xml").get().asFile.absolutePath)
+        }
+    }
+
     decompilerOptions.named("vineflower") {
         options.put("mark-corresponding-synthetics", "1")
     }
@@ -121,7 +145,8 @@ loom {
     runConfigs.all {
         preferGradleTask = true
         generateRunConfig = true
-        runDirectory = rootProject.file("run/${sc.current.version.replace(".", "_")}_fabric/")
+        runDirectory = if (name == "gameTest") layout.buildDirectory.dir("gametest/run").get().asFile
+        else rootProject.file("run/${sc.current.version.replace(".", "_")}_fabric/")
     }
 }
 
@@ -192,6 +217,17 @@ tasks {
 
         exclude("META-INF/neoforge.mods.toml")
         exclude { it.path.startsWith("aw/") && it.path != ct }
+    }
+
+    named("runGameTest") {
+        val runDir = layout.buildDirectory.dir("gametest/run")
+        doFirst { runDir.get().asFile.deleteRecursively() }
+    }
+
+    named<ProcessResources>(gametest.processResourcesTaskName) {
+        val dataVersion = if (sc.current.parsed >= "26.3") "26.3" else "26.1"
+        from(rootProject.file("src/gametest/versioned/$dataVersion"))
+        duplicatesStrategy = DuplicatesStrategy.EXCLUDE
     }
 
     register<Copy>("buildAndCollect") {

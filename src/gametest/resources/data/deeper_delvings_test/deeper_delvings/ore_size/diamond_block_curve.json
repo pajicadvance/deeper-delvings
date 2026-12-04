@@ -1,0 +1,8 @@
+{
+  "blocks": "minecraft:diamond_block",
+  "top_mult": 2.0,
+  "bottom_mult": 0.5,
+  "max_y": 100,
+  "mid_y": 50,
+  "min_y": 0
+}

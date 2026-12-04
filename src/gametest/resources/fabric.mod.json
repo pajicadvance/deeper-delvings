@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "deeper_delvings_gametest",
+  "version": "1.0.0",
+  "name": "Deeper Delvings Game Tests",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-gametest": [
+      "me.pajic.deeper_delvings.gametest.BlockGameTests",
+      "me.pajic.deeper_delvings.gametest.EntityGameTests",
+      "me.pajic.deeper_delvings.gametest.ChestRuleGameTests",
+      "me.pajic.deeper_delvings.gametest.DataDrivenGameTests",
+      "me.pajic.deeper_delvings.gametest.FeatureGameTests",
+      "me.pajic.deeper_delvings.gametest.StructureGameTests",
+      "me.pajic.deeper_delvings.gametest.MineshaftGameTests"
+    ]
+  },
+  "depends": {
+    "deeper_delvings": "*",
+    "fabric-gametest-api-v1": "*"
+  }
+}
