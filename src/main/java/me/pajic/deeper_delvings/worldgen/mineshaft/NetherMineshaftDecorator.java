@@ -1,8 +1,9 @@
 package me.pajic.deeper_delvings.worldgen.mineshaft;
 
 import me.pajic.deeper_delvings.DeeperDelvings;
+import me.pajic.deeper_delvings.entity.ModEntities;
 import me.pajic.deeper_delvings.mixin.worldgen.StructurePieceAccessor;
-import me.pajic.deeper_delvings.util.StructureGenUtil;
+import me.pajic.deeper_delvings.worldgen.ChestVariants;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
@@ -10,6 +11,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.EntityType;
 //~ if <26.2 'entity.EntityTypes;' -> 'entity.EntityType;'
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -24,6 +26,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.StructurePiece;
 import net.minecraft.world.level.storage.loot.LootTable;
+import org.jetbrains.annotations.Nullable;
 
 public class NetherMineshaftDecorator {
 
@@ -38,9 +41,15 @@ public class NetherMineshaftDecorator {
     private static final float ENDERMAN_CHANCE = PIGLIN_MINER_CHANCE;
 
     public static ResourceKey<LootTable> lootTable(StructurePiece piece, ResourceKey<LootTable> original) {
-        if (StructureGenUtil.isCrimsonMineshaftPiece(piece)) return CRIMSON_MINESHAFT_LOOT;
-        if (StructureGenUtil.isWarpedMineshaftPiece(piece)) return WARPED_MINESHAFT_LOOT;
+        if (MineshaftTypes.isCrimson(piece)) return CRIMSON_MINESHAFT_LOOT;
+        if (MineshaftTypes.isWarped(piece)) return WARPED_MINESHAFT_LOOT;
         return original;
+    }
+
+    public static @Nullable EntityType<?> chestMinecart(StructurePiece piece) {
+        if (MineshaftTypes.isCrimson(piece)) return ChestVariants.configuredMinecart(ModEntities.CRIMSON_CHEST_MINECART);
+        if (MineshaftTypes.isWarped(piece)) return ChestVariants.configuredMinecart(ModEntities.WARPED_CHEST_MINECART);
+        return null;
     }
 
     public static float spiderCorridorCobwebChance() {
@@ -57,7 +66,7 @@ public class NetherMineshaftDecorator {
     ) {
         if (random.nextFloat() >= chance * 2) return;
         StructurePieceAccessor accessor = (StructurePieceAccessor) piece;
-        if (StructureGenUtil.isCrimsonMineshaftPiece(piece)) {
+        if (MineshaftTypes.isCrimson(piece)) {
             if (random.nextBoolean()) placeHangingVines(accessor, level, chunkBB, random, x, y, z);
             else placeRoots(accessor, level, chunkBB, x, z, Blocks.CRIMSON_ROOTS, Blocks.CRIMSON_NYLIUM);
         } else {
@@ -77,13 +86,13 @@ public class NetherMineshaftDecorator {
         int length = numSections * 5;
         placeAncientDebris(accessor, level, chunkBB, RandomSource.create(seed), length);
         if (
-                StructureGenUtil.isCrimsonMineshaftPiece(piece) &&
+                MineshaftTypes.isCrimson(piece) &&
                 RandomSource.create(seed ^ 0x5DEECE66DL).nextFloat() < PIGLIN_MINER_CHANCE
         ) {
             spawnPiglinMiner(accessor, level, chunkBB, length);
         }
         if (
-                StructureGenUtil.isWarpedMineshaftPiece(piece) &&
+                MineshaftTypes.isWarped(piece) &&
                 RandomSource.create(seed ^ 0x5DEECE66DL).nextFloat() < ENDERMAN_CHANCE
         ) {
             spawnEnderman(accessor, level, chunkBB, length);

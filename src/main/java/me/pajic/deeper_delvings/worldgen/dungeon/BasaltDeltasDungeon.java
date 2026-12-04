@@ -73,7 +73,7 @@ public class BasaltDeltasDungeon {
             NetherDungeonUtil.placeChest(
                     level, origin.offset(offset),
                     NetherDungeonUtil.facingTowardsCenter(offset.getX(), offset.getZ()),
-                    random, type.lootTable()
+                    random, type
             );
             chestSpots.removeIf(spot -> spot.distManhattan(offset) < 3);
         }

@@ -72,7 +72,7 @@ public class NetherWastesDungeon {
                     if (level.getBlockState(pos.relative(direction)).isSolid()) walls++;
                 }
                 if (walls == 1) {
-                    NetherDungeonUtil.placeChestAgainstWall(level, pos.immutable(), random, type.lootTable());
+                    NetherDungeonUtil.placeChestAgainstWall(level, pos.immutable(), random, type);
                     break;
                 }
             }

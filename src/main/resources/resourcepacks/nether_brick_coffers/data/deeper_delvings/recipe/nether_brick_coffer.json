@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "B": "minecraft:nether_bricks",
+    "C": "minecraft:iron_chain",
+    "I": "minecraft:iron_ingot"
+  },
+  "pattern": [
+    "BCB",
+    "BIB",
+    "BBB"
+  ],
+  "result": {
+    "id": "deeper_delvings:nether_brick_coffer"
+  }
+}

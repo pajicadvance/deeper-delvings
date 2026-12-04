@@ -1,7 +1,5 @@
-package me.pajic.deeper_delvings.util;
+package me.pajic.deeper_delvings.worldgen.mineshaft;
 
-import com.mojang.datafixers.util.Either;
-import me.pajic.deeper_delvings.mixin.worldgen.mineshaft.MineShaftPieceAccessor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.SectionPos;
@@ -11,63 +9,18 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LadderBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
-import net.minecraft.world.level.levelgen.structure.Structure;
-import net.minecraft.world.level.levelgen.structure.StructurePiece;
-import net.minecraft.world.level.levelgen.structure.pieces.StructurePiecesBuilder;
-import net.minecraft.world.level.levelgen.structure.structures.MineshaftStructure;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 
-import java.util.Optional;
+public class LavaPoolShaft {
 
-public class StructureGenUtil {
-
-    public static final MineshaftStructure.Type DEEPSLATE_MINESHAFT_TYPE = MineshaftStructure.Type.valueOf(
-            "DEEPER_DELVINGS_DEEPSLATE"
-    );
-    public static final MineshaftStructure.Type CRIMSON_MINESHAFT_TYPE = MineshaftStructure.Type.valueOf(
-            "DEEPER_DELVINGS_CRIMSON"
-    );
-    public static final MineshaftStructure.Type WARPED_MINESHAFT_TYPE = MineshaftStructure.Type.valueOf(
-            "DEEPER_DELVINGS_WARPED"
-    );
-
-    public static final int NETHER_MINESHAFT_MAX_DEPTH = 10;
-    public static final int NETHER_MINESHAFT_RADIUS = 96;
-    private static final float LAVA_POOL_SHAFT_CHANCE = 0.5F;
-    private static final int LAVA_POOL_SHAFT_MAX_LENGTH = 24;
+    private static final float CHANCE = 0.5F;
+    private static final int MAX_LENGTH = 24;
     private static final int LAVA_POOL_RADIUS = 5;
     private static final int LAVA_POOL_MIN_SOURCES = 60;
     private static final int LAVA_POOL_MIN_DEPTH = 3;
 
-    public static boolean isDeepslateMineshaftPiece(StructurePiece piece) {
-        return piece instanceof MineShaftPieceAccessor accessor && accessor.dd$callGetType() == DEEPSLATE_MINESHAFT_TYPE;
-    }
-
-    @SuppressWarnings("OptionalUsedAsFieldOrParameterType")
-    public static Optional<Structure.GenerationStub> keepPiecesBelow(Optional<Structure.GenerationStub> generationStub, int y) {
-        return generationStub.map(stub -> {
-            StructurePiecesBuilder kept = new StructurePiecesBuilder();
-            stub.getPiecesBuilder().build().pieces().stream()
-                    .filter(piece -> piece.getBoundingBox().maxY() < y)
-                    .forEach(kept::addPiece);
-            return new Structure.GenerationStub(stub.position(), Either.right(kept));
-        }).filter(stub -> !stub.getPiecesBuilder().isEmpty());
-    }
-
-    public static boolean isNetherMineshaftPiece(StructurePiece piece) {
-        return isCrimsonMineshaftPiece(piece) || isWarpedMineshaftPiece(piece);
-    }
-
-    public static boolean isCrimsonMineshaftPiece(StructurePiece piece) {
-        return piece instanceof MineShaftPieceAccessor accessor && accessor.dd$callGetType() == CRIMSON_MINESHAFT_TYPE;
-    }
-
-    public static boolean isWarpedMineshaftPiece(StructurePiece piece) {
-        return piece instanceof MineShaftPieceAccessor accessor && accessor.dd$callGetType() == WARPED_MINESHAFT_TYPE;
-    }
-
-    public static void placeLavaPoolShaft(WorldGenLevel level, BoundingBox chunkBB, BoundingBox roomBB, BlockState pillar) {
+    public static void place(WorldGenLevel level, BoundingBox chunkBB, BoundingBox roomBB, BlockState pillar) {
         int centerX = (roomBB.minX() + roomBB.maxX()) / 2;
         int centerZ = (roomBB.minZ() + roomBB.maxZ()) / 2;
         int chunkMinX = SectionPos.sectionToBlockCoord(SectionPos.blockToSectionCoord(centerX));
@@ -81,7 +34,7 @@ public class StructureGenUtil {
         RandomSource random = RandomSource.create(
                 level.getSeed() ^ BlockPos.asLong(roomBB.minX(), roomBB.minY(), roomBB.minZ())
         );
-        if (random.nextFloat() >= LAVA_POOL_SHAFT_CHANCE) return;
+        if (random.nextFloat() >= CHANCE) return;
         Direction facing = Direction.Plane.HORIZONTAL.getRandomDirection(random);
         BlockPos pillarBase = ladderBase.relative(facing.getOpposite());
 
@@ -93,7 +46,7 @@ public class StructureGenUtil {
         }
         int roomCeiling = pos.getY();
         int lavaBottom = -1;
-        for (int y = roomCeiling; y <= roomCeiling + LAVA_POOL_SHAFT_MAX_LENGTH; y++) {
+        for (int y = roomCeiling; y <= roomCeiling + MAX_LENGTH; y++) {
             pos.setY(y);
             BlockState state = level.getBlockState(pos);
             if (isLavaSource(state.getFluidState())) {

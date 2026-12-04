@@ -3,20 +3,18 @@ package me.pajic.deeper_delvings.platform.neoforge;
 //? neoforge {
 
 /*import me.pajic.deeper_delvings.DeeperDelvings;
+import me.pajic.deeper_delvings.block.ModBlockEntities;
 import me.pajic.deeper_delvings.block.ModBlocks;
 import me.pajic.deeper_delvings.entity.ModEntities;
 import me.pajic.deeper_delvings.item.ModCreativeTabs;
 import me.pajic.deeper_delvings.item.ModItems;
 import me.pajic.deeper_delvings.pack.ModDataPacks;
+import me.pajic.deeper_delvings.worldgen.ModDataRegistries;
 import me.pajic.deeper_delvings.worldgen.ModStructures;
-import me.pajic.deeper_delvings.worldgen.bonuschest.BonusChestPlacement;
 import me.pajic.deeper_delvings.worldgen.dungeon.NetherDungeonFeature;
-import me.pajic.deeper_delvings.worldgen.ore.OreSizeOverride;
 import me.pajic.deeper_delvings.worldgen.placement.SpreadFilter;
-import me.pajic.deeper_delvings.worldgen.spawnrate.SpawnMultiplierOverride;
 import me.pajic.deeper_delvings.worldgen.spawnrate.SpawnRateMultipliers;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.repository.Pack;
 import net.minecraft.server.packs.repository.PackSource;
@@ -49,6 +47,7 @@ public class NeoforgeEntrypoint {
 	@SubscribeEvent
 	private static void onRegister(RegisterEvent event) {
 		event.register(Registries.BLOCK, helper -> ModBlocks.register(helper::register));
+		event.register(Registries.BLOCK_ENTITY_TYPE, helper -> ModBlockEntities.register(helper::register));
 		event.register(Registries.ENTITY_TYPE, helper -> ModEntities.register(helper::register));
 		event.register(Registries.ITEM, helper -> ModItems.register(helper::register));
 		event.register(Registries.STRUCTURE_TYPE, helper -> ModStructures.register(helper::register));
@@ -105,7 +104,7 @@ public class NeoforgeEntrypoint {
 		ModDataPacks.getPacks().forEach(pack -> event.addPackFinders(
 				DeeperDelvings.id("resourcepacks/" + pack.id()),
 				PackType.SERVER_DATA,
-				Component.literal(pack.name()),
+				pack.name(),
 				PackSource.BUILT_IN,
 				!pack.optional(),
 				Pack.Position.TOP
@@ -115,16 +114,12 @@ public class NeoforgeEntrypoint {
 	//? if >=26.3 {
 	@SubscribeEvent
 	private static void onNewDatapackRegistry(NewDatapackRegistryEvent event) {
-		event.worldRegistry(BonusChestPlacement.REGISTRY, BonusChestPlacement.CODEC);
-		event.worldRegistry(OreSizeOverride.REGISTRY, OreSizeOverride.CODEC);
-		event.worldRegistry(SpawnMultiplierOverride.REGISTRY, SpawnMultiplierOverride.CODEC);
+		ModDataRegistries.register(event::worldRegistry);
 	}
 	//?} else {
 	/^@SubscribeEvent
 	private static void onNewDatapackRegistry(DataPackRegistryEvent.NewRegistry event) {
-		event.dataPackRegistry(BonusChestPlacement.REGISTRY, BonusChestPlacement.CODEC);
-		event.dataPackRegistry(OreSizeOverride.REGISTRY, OreSizeOverride.CODEC);
-		event.dataPackRegistry(SpawnMultiplierOverride.REGISTRY, SpawnMultiplierOverride.CODEC);
+		ModDataRegistries.register(event::dataPackRegistry);
 	}
 	^///?}
 }

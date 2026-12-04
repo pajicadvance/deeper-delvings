@@ -1,6 +1,7 @@
 package me.pajic.deeper_delvings.mixin.worldgen.mineshaft;
 
-import me.pajic.deeper_delvings.util.StructureGenUtil;
+import me.pajic.deeper_delvings.worldgen.mineshaft.LavaPoolShaft;
+import me.pajic.deeper_delvings.worldgen.mineshaft.MineshaftTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.ChunkPos;
@@ -33,6 +34,8 @@ public class MineShaftRoomMixin {
             CallbackInfo ci
     ) {
         StructurePiece room = (StructurePiece) (Object) this;
-        if (StructureGenUtil.isNetherMineshaftPiece(room)) StructureGenUtil.placeLavaPoolShaft(level, chunkBB, room.getBoundingBox(), ((MineShaftPieceAccessor) room).dd$callGetType().getWoodState());
+        if (MineshaftTypes.isNether(room)) LavaPoolShaft.place(
+                level, chunkBB, room.getBoundingBox(), ((MineShaftPieceAccessor) room).dd$callGetType().getWoodState()
+        );
     }
 }

@@ -1,12 +1,13 @@
 package me.pajic.deeper_delvings.worldgen.mineshaft;
 
+import com.mojang.datafixers.util.Either;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import me.pajic.deeper_delvings.util.StructureGenUtil;
 import me.pajic.deeper_delvings.worldgen.ModStructures;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.level.levelgen.structure.StructureType;
+import net.minecraft.world.level.levelgen.structure.pieces.StructurePiecesBuilder;
 import net.minecraft.world.level.levelgen.structure.structures.MineshaftStructure;
 import org.jetbrains.annotations.NotNull;
 
@@ -19,6 +20,9 @@ public class NetherMineshaftStructure extends MineshaftStructure {
             Variant.CODEC.fieldOf("variant").forGetter(structure -> structure.variant)
     ).apply(instance, NetherMineshaftStructure::new));
 
+    public static final int MAX_DEPTH = 10;
+    public static final int RADIUS = 96;
+
     private final Variant variant;
 
     public NetherMineshaftStructure(StructureSettings settings, Variant variant) {
@@ -28,7 +32,18 @@ public class NetherMineshaftStructure extends MineshaftStructure {
 
     @Override @NotNull
     public Optional<GenerationStub> findGenerationPoint(@NotNull GenerationContext context) {
-        return StructureGenUtil.keepPiecesBelow(super.findGenerationPoint(context), context.chunkGenerator().getSeaLevel());
+        return keepPiecesBelow(super.findGenerationPoint(context), context.chunkGenerator().getSeaLevel());
+    }
+
+    @SuppressWarnings("OptionalUsedAsFieldOrParameterType")
+    private static Optional<GenerationStub> keepPiecesBelow(Optional<GenerationStub> generationStub, int y) {
+        return generationStub.map(stub -> {
+            StructurePiecesBuilder kept = new StructurePiecesBuilder();
+            stub.getPiecesBuilder().build().pieces().stream()
+                    .filter(piece -> piece.getBoundingBox().maxY() < y)
+                    .forEach(kept::addPiece);
+            return new GenerationStub(stub.position(), Either.right(kept));
+        }).filter(stub -> !stub.getPiecesBuilder().isEmpty());
     }
 
     @Override @NotNull
@@ -49,7 +64,7 @@ public class NetherMineshaftStructure extends MineshaftStructure {
         }
 
         public MineshaftStructure.Type mineshaftType() {
-            return this == CRIMSON ? StructureGenUtil.CRIMSON_MINESHAFT_TYPE : StructureGenUtil.WARPED_MINESHAFT_TYPE;
+            return this == CRIMSON ? MineshaftTypes.CRIMSON : MineshaftTypes.WARPED;
         }
 
         @Override @NotNull

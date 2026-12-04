@@ -5,13 +5,17 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import me.pajic.deeper_delvings.entity.ModEntities;
-import me.pajic.deeper_delvings.util.StructureGenUtil;
+import me.pajic.deeper_delvings.worldgen.ChestVariants;
 import me.pajic.deeper_delvings.worldgen.mineshaft.DeepslateMineshaftDecorator;
+import me.pajic.deeper_delvings.worldgen.mineshaft.MineshaftTypes;
 import me.pajic.deeper_delvings.worldgen.mineshaft.NetherMineshaftDecorator;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.WorldGenLevel;
@@ -50,8 +54,9 @@ public abstract class MineShaftCorridorMixin extends StructurePiece {
             index = 7
     )
     private BlockState replaceLight(BlockState torch) {
-        if (StructureGenUtil.isNetherMineshaftPiece(this)) return Blocks.SHROOMLIGHT.defaultBlockState();
-        return StructureGenUtil.isDeepslateMineshaftPiece(this) ? DeepslateMineshaftDecorator.lantern(this, torch) : torch;
+        if (MineshaftTypes.isNether(this)) return Blocks.SHROOMLIGHT.defaultBlockState();
+        return MineshaftTypes.isDeepslate(this) ?
+                DeepslateMineshaftDecorator.lantern(this, torch) : torch;
     }
 
     @ModifyExpressionValue(
@@ -63,7 +68,7 @@ public abstract class MineShaftCorridorMixin extends StructurePiece {
             )
     )
     private int increaseRailChance(int original, @Local(argsOnly = true, name = "type") MineshaftStructure.Type type) {
-        return type == StructureGenUtil.DEEPSLATE_MINESHAFT_TYPE && original == 1 ? 0 : original;
+        return type == MineshaftTypes.DEEPSLATE && original == 1 ? 0 : original;
     }
 
     @ModifyExpressionValue(
@@ -74,7 +79,8 @@ public abstract class MineShaftCorridorMixin extends StructurePiece {
             }
     )
     private float reduceRailGaps(float original) {
-        return StructureGenUtil.isDeepslateMineshaftPiece(this) ? DeepslateMineshaftDecorator.reduceRailGapChance(original) : original;
+        return MineshaftTypes.isDeepslate(this) ?
+                DeepslateMineshaftDecorator.reduceRailGapChance(original) : original;
     }
 
     @ModifyExpressionValue(
@@ -85,7 +91,8 @@ public abstract class MineShaftCorridorMixin extends StructurePiece {
             )
     )
     private int increaseChestMinecartChance(int original) {
-        return StructureGenUtil.isDeepslateMineshaftPiece(this) ? DeepslateMineshaftDecorator.chestMinecartChance(original) : original;
+        return MineshaftTypes.isDeepslate(this) ?
+                DeepslateMineshaftDecorator.chestMinecartChance(original) : original;
     }
 
     @WrapOperation(
@@ -107,7 +114,7 @@ public abstract class MineShaftCorridorMixin extends StructurePiece {
             BlockState rail,
             Operation<Void> original
     ) {
-        if (!StructureGenUtil.isDeepslateMineshaftPiece(this)) {
+        if (!MineshaftTypes.isDeepslate(this)) {
             original.call(instance, level, chunkBB, random, chance, x, y, z, rail);
         } else if (DeepslateMineshaftDecorator.shouldPlaceActivatorRail(random)) {
             BlockState activatorRail = DeepslateMineshaftDecorator.activatorRail(rail);
@@ -128,7 +135,7 @@ public abstract class MineShaftCorridorMixin extends StructurePiece {
             index = 0
     )
     private EntityType<?> replaceSpiderSpawner(EntityType<?> original) {
-        return StructureGenUtil.isNetherMineshaftPiece(this) ? ModEntities.FIERY_SPIDER : original;
+        return MineshaftTypes.isNether(this) ? ModEntities.FIERY_SPIDER : original;
     }
 
     @ModifyArg(
@@ -140,8 +147,32 @@ public abstract class MineShaftCorridorMixin extends StructurePiece {
             index = 6
     )
     private ResourceKey<LootTable> replaceChestMinecartLoot(ResourceKey<LootTable> original) {
-        if (StructureGenUtil.isDeepslateMineshaftPiece(this)) return DeepslateMineshaftDecorator.LOOT_TABLE;
+        if (MineshaftTypes.isDeepslate(this)) return DeepslateMineshaftDecorator.LOOT_TABLE;
         return NetherMineshaftDecorator.lootTable(this, original);
+    }
+
+    @WrapOperation(
+            method = "createChest",
+            at = @At(
+                    value = "INVOKE",
+                    target = "Lnet/minecraft/world/entity/EntityType;create(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/EntitySpawnReason;)Lnet/minecraft/world/entity/Entity;"
+            )
+    )
+    private Entity replaceChestMinecart(
+            EntityType<?> type,
+            Level level,
+            EntitySpawnReason reason,
+            Operation<Entity> original,
+            @Local(argsOnly = true, name = "level") WorldGenLevel worldGenLevel,
+            @Local(argsOnly = true, name = "random") RandomSource random,
+            @Local(argsOnly = true, name = "lootTable") ResourceKey<LootTable> lootTable,
+            @Local(name = "pos") BlockPos pos
+    ) {
+        EntityType<?> replacement = MineshaftTypes.isDeepslate(this) ?
+                ChestVariants.configuredMinecart(ModEntities.DEEPSLATE_CHEST_MINECART) : NetherMineshaftDecorator.chestMinecart(this);
+        if (replacement == null) return original.call(type, level, reason);
+        ChestVariants.spawnChestMinecart(replacement, worldGenLevel, pos, random, lootTable);
+        return null;
     }
 
     @ModifyExpressionValue(
@@ -152,7 +183,8 @@ public abstract class MineShaftCorridorMixin extends StructurePiece {
             )
     )
     private float thinSpiderCorridorCobwebs(float original) {
-        return StructureGenUtil.isNetherMineshaftPiece(this) ? NetherMineshaftDecorator.spiderCorridorCobwebChance() : original;
+        return MineshaftTypes.isNether(this) ?
+                NetherMineshaftDecorator.spiderCorridorCobwebChance() : original;
     }
 
     @WrapOperation(
@@ -173,8 +205,9 @@ public abstract class MineShaftCorridorMixin extends StructurePiece {
             int z,
             Operation<Void> original
     ) {
-        if (StructureGenUtil.isNetherMineshaftPiece(this)) NetherMineshaftDecorator.placeFoliage(this, level, chunkBB, random, probability, x, y, z);
-        else original.call(instance, level, chunkBB, random, probability, x, y, z);
+        if (MineshaftTypes.isNether(this)) {
+            NetherMineshaftDecorator.placeFoliage(this, level, chunkBB, random, probability, x, y, z);
+        } else original.call(instance, level, chunkBB, random, probability, x, y, z);
     }
 
     @Inject(
@@ -191,6 +224,8 @@ public abstract class MineShaftCorridorMixin extends StructurePiece {
             BlockPos referencePos,
             CallbackInfo ci
     ) {
-        if (StructureGenUtil.isNetherMineshaftPiece(this)) NetherMineshaftDecorator.decorateCorridor(this, level, chunkBB, numSections);
+        if (MineshaftTypes.isNether(this)) {
+            NetherMineshaftDecorator.decorateCorridor(this, level, chunkBB, numSections);
+        }
     }
 }

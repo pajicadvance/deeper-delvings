@@ -3,6 +3,8 @@ package me.pajic.deeper_delvings.worldgen.bonuschest;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import me.pajic.deeper_delvings.DeeperDelvings;
+import me.pajic.deeper_delvings.util.ModCodecs;
+import me.pajic.deeper_delvings.worldgen.ChestVariants;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
@@ -10,10 +12,9 @@ import net.minecraft.core.HolderSet;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-//~ if <26.3 'core.registries.codec.RegistryCodecs;' -> 'core.RegistryCodecs;'
-import net.minecraft.core.registries.codec.RegistryCodecs;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.RandomizableContainer;
 import net.minecraft.world.level.WorldGenLevel;
@@ -44,10 +45,8 @@ public record BonusChestPlacement(
             DeeperDelvings.id("bonus_chest")
     );
 
-    //~ if <26.3 'RegistryCodecs.holderSet(' -> 'RegistryCodecs.homogeneousList('
-    private static final Codec<HolderSet<Structure>> STRUCTURES_CODEC = RegistryCodecs.holderSet(Registries.STRUCTURE);
-    //~ if <26.3 'RegistryCodecs.holderSet(' -> 'RegistryCodecs.homogeneousList('
-    private static final Codec<HolderSet<Block>> BLOCKS_CODEC = RegistryCodecs.holderSet(Registries.BLOCK);
+    private static final Codec<HolderSet<Structure>> STRUCTURES_CODEC = ModCodecs.holderSet(Registries.STRUCTURE);
+    private static final Codec<HolderSet<Block>> BLOCKS_CODEC = ModCodecs.holderSet(Registries.BLOCK);
 
     public static final Codec<BonusChestPlacement> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             STRUCTURES_CODEC.fieldOf("structures").forGetter(BonusChestPlacement::structures),
@@ -134,8 +133,11 @@ public record BonusChestPlacement(
     private void createChest(
             WorldGenLevel level, BoundingBox chunkBB, RandomSource random, BlockPos pos, Direction facing
     ) {
-        if (!chunkBB.isInside(pos) || level.getBlockState(pos).is(chestBlock)) return;
-        level.setBlock(pos, chestBlock.defaultBlockState().trySetValue(BlockStateProperties.HORIZONTAL_FACING, facing), 2);
+        Block block = ChestVariants.configuredChest(chestBlock);
+        if (!chunkBB.isInside(pos) || level.getBlockState(pos).is(block)) return;
+        level.setBlock(pos, block.defaultBlockState()
+                .trySetValue(BlockStateProperties.HORIZONTAL_FACING, facing)
+                .trySetValue(BlockStateProperties.WATERLOGGED, level.getFluidState(pos).is(FluidTags.WATER)), 2);
         RandomizableContainer.setBlockEntityLootTable(level, random, pos, lootTable);
     }
 }

@@ -2,7 +2,8 @@ package me.pajic.deeper_delvings.mixin.worldgen.mineshaft;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
-import me.pajic.deeper_delvings.util.StructureGenUtil;
+import me.pajic.deeper_delvings.worldgen.mineshaft.MineshaftTypes;
+import me.pajic.deeper_delvings.worldgen.mineshaft.NetherMineshaftStructure;
 import net.minecraft.world.level.levelgen.structure.StructurePiece;
 import net.minecraft.world.level.levelgen.structure.structures.MineshaftPieces;
 import org.spongepowered.asm.mixin.Mixin;
@@ -18,8 +19,11 @@ public class MineshaftPiecesMixin {
                     args = "intValue=8"
             )
     )
-    private static int increaseNetherMineshaftDepth(int original, @Local(argsOnly = true, name = "startPiece") StructurePiece startPiece) {
-        return StructureGenUtil.isNetherMineshaftPiece(startPiece) ? StructureGenUtil.NETHER_MINESHAFT_MAX_DEPTH : original;
+    private static int increaseNetherMineshaftDepth(
+            int original, @Local(argsOnly = true, name = "startPiece") StructurePiece startPiece
+    ) {
+        return MineshaftTypes.isNether(startPiece) ?
+                NetherMineshaftStructure.MAX_DEPTH : original;
     }
 
     @ModifyExpressionValue(
@@ -29,7 +33,10 @@ public class MineshaftPiecesMixin {
                     args = "intValue=80"
             )
     )
-    private static int increaseNetherMineshaftRadius(int original, @Local(argsOnly = true, name = "startPiece") StructurePiece startPiece) {
-        return StructureGenUtil.isNetherMineshaftPiece(startPiece) ? StructureGenUtil.NETHER_MINESHAFT_RADIUS : original;
+    private static int increaseNetherMineshaftRadius(
+            int original, @Local(argsOnly = true, name = "startPiece") StructurePiece startPiece
+    ) {
+        return MineshaftTypes.isNether(startPiece) ?
+                NetherMineshaftStructure.RADIUS : original;
     }
 }

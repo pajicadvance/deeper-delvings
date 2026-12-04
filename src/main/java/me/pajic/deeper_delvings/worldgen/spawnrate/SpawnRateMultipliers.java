@@ -2,6 +2,7 @@ package me.pajic.deeper_delvings.worldgen.spawnrate;
 
 import com.google.common.base.Suppliers;
 import me.pajic.deeper_delvings.DeeperDelvings;
+import me.pajic.deeper_delvings.util.RegistryUtil;
 import me.pajic.deeper_delvings.worldgen.dungeon.NetherDungeonFeature;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.Registries;
@@ -45,14 +46,16 @@ public class SpawnRateMultipliers {
 
     public static void loadOverrides(RegistryAccess registryAccess) {
         Map<Object, Float> loaded = new IdentityHashMap<>();
-        registryAccess.lookup(SpawnMultiplierOverride.REGISTRY).ifPresent(registry -> registry.forEach(override -> {
-            override.placedFeatures().ifPresent(features -> features.forEach(holder ->
-                    loaded.put(holder.value(), override.multiplier())
-            ));
-            override.structureSets().ifPresent(sets -> sets.forEach(holder ->
-                    loaded.put(holder.value(), override.multiplier())
-            ));
-        }));
+        registryAccess.lookup(SpawnMultiplierOverride.REGISTRY).ifPresent(registry ->
+                RegistryUtil.sortByPriority(registry, SpawnMultiplierOverride::priority).forEach(override -> {
+                    override.placedFeatures().ifPresent(features -> features.forEach(holder ->
+                            loaded.putIfAbsent(holder.value(), override.multiplier())
+                    ));
+                    override.structureSets().ifPresent(sets -> sets.forEach(holder ->
+                            loaded.putIfAbsent(holder.value(), override.multiplier())
+                    ));
+                })
+        );
         overrides = loaded;
     }
 

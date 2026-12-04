@@ -137,7 +137,7 @@ public class FungusDungeon {
                     spawner.offset(dx, 0, dz),
                     NetherDungeonUtil.facingTowardsCenter(dx, dz),
                     random,
-                    type.lootTable()
+                    type
             );
         }
         return true;

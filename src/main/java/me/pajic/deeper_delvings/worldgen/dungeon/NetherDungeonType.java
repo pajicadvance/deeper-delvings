@@ -1,7 +1,10 @@
 package me.pajic.deeper_delvings.worldgen.dungeon;
 
+import me.fzzyhmstrs.fzzy_config.validation.misc.ValidatedBoolean;
 import me.pajic.deeper_delvings.DeeperDelvings;
+import me.pajic.deeper_delvings.block.ModBlocks;
 import me.pajic.deeper_delvings.entity.ModEntities;
+import me.pajic.deeper_delvings.worldgen.ChestVariants;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.SectionPos;
 import net.minecraft.core.registries.Registries;
@@ -15,29 +18,49 @@ import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.minecraft.world.level.storage.loot.LootTable;
 
+import java.util.function.Supplier;
+
 public enum NetherDungeonType {
-    NETHER_WASTES("nether_wastes", Biomes.NETHER_WASTES, GenerationStep.Decoration.UNDERGROUND_STRUCTURES, NetherWastesDungeon::place, 1),
-    SOUL_SAND_VALLEY("soul_sand_valley", Biomes.SOUL_SAND_VALLEY, GenerationStep.Decoration.VEGETAL_DECORATION, SoulSandValleyDungeon::place, 12),
-    BASALT_DELTAS("basalt_deltas", Biomes.BASALT_DELTAS, GenerationStep.Decoration.VEGETAL_DECORATION, BasaltDeltasDungeon::place, 24),
-    CRIMSON_FOREST("crimson_forest", Biomes.CRIMSON_FOREST, GenerationStep.Decoration.VEGETAL_DECORATION, FungusDungeon::place, 12),
-    WARPED_FOREST("warped_forest", Biomes.WARPED_FOREST, GenerationStep.Decoration.VEGETAL_DECORATION, FungusDungeon::place, 12);
+    NETHER_WASTES("nether_wastes", Biomes.NETHER_WASTES, GenerationStep.Decoration.UNDERGROUND_STRUCTURES, NetherWastesDungeon::place, 1,
+            () -> ModBlocks.NETHER_BRICK_COFFER, () -> DeeperDelvings.CONFIG.netherDungeons.netherWastes),
+    SOUL_SAND_VALLEY("soul_sand_valley", Biomes.SOUL_SAND_VALLEY, GenerationStep.Decoration.VEGETAL_DECORATION, SoulSandValleyDungeon::place, 12,
+            () -> ModBlocks.SOUL_URN, () -> DeeperDelvings.CONFIG.netherDungeons.soulSandValley),
+    BASALT_DELTAS("basalt_deltas", Biomes.BASALT_DELTAS, GenerationStep.Decoration.VEGETAL_DECORATION, BasaltDeltasDungeon::place, 24,
+            () -> ModBlocks.BASALT_CRUCIBLE, () -> DeeperDelvings.CONFIG.netherDungeons.basaltDeltas),
+    CRIMSON_FOREST("crimson_forest", Biomes.CRIMSON_FOREST, GenerationStep.Decoration.VEGETAL_DECORATION, FungusDungeon::place, 12,
+            () -> ModBlocks.CRIMSON_CHEST, () -> DeeperDelvings.CONFIG.netherDungeons.crimsonForest),
+    WARPED_FOREST("warped_forest", Biomes.WARPED_FOREST, GenerationStep.Decoration.VEGETAL_DECORATION, FungusDungeon::place, 12,
+            () -> ModBlocks.WARPED_CHEST, () -> DeeperDelvings.CONFIG.netherDungeons.warpedForest);
 
     private final String name;
     private final ResourceKey<Biome> biome;
     private final GenerationStep.Decoration step;
     private final Generator generator;
     private final int attempts;
+    private final Supplier<Block> chest;
+    private final Supplier<ValidatedBoolean> enabled;
 
-    NetherDungeonType(String name, ResourceKey<Biome> biome, GenerationStep.Decoration step, Generator generator, int attempts) {
+    NetherDungeonType(
+            String name,
+            ResourceKey<Biome> biome,
+            GenerationStep.Decoration step,
+            Generator generator,
+            int attempts,
+            Supplier<Block> chest,
+            Supplier<ValidatedBoolean> enabled
+    ) {
         this.name = name;
         this.biome = biome;
         this.step = step;
         this.generator = generator;
         this.attempts = attempts;
+        this.chest = chest;
+        this.enabled = enabled;
     }
 
     public Identifier id() {
@@ -62,6 +85,10 @@ public enum NetherDungeonType {
         ));
     }
 
+    public Block chestBlock() {
+        return ChestVariants.configuredChest(chest.get());
+    }
+
     public EntityType<?> spawnerMob(RandomSource random) {
         return switch (this) {
             case NETHER_WASTES -> random.nextFloat() < DeeperDelvings.CONFIG.netherDungeons.netherWastesBlazeChance.get() ?
@@ -82,13 +109,7 @@ public enum NetherDungeonType {
     }
 
     public boolean isEnabled() {
-        return switch (this) {
-            case NETHER_WASTES -> DeeperDelvings.CONFIG.netherDungeons.netherWastes.get();
-            case SOUL_SAND_VALLEY -> DeeperDelvings.CONFIG.netherDungeons.soulSandValley.get();
-            case BASALT_DELTAS -> DeeperDelvings.CONFIG.netherDungeons.basaltDeltas.get();
-            case CRIMSON_FOREST -> DeeperDelvings.CONFIG.netherDungeons.crimsonForest.get();
-            case WARPED_FOREST -> DeeperDelvings.CONFIG.netherDungeons.warpedForest.get();
-        };
+        return enabled.get().get();
     }
 
     public boolean place(WorldGenLevel level, RandomSource random, BlockPos origin) {

@@ -1,0 +1,7 @@
+{
+  "structures": [
+    "minecraft:jungle_pyramid",
+    "minecraft:stronghold"
+  ],
+  "chest": "deeper_delvings:mossy_chest"
+}

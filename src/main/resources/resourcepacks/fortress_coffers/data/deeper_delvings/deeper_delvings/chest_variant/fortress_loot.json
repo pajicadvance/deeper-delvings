@@ -1,0 +1,6 @@
+{
+  "loot_tables": [
+    "minecraft:chests/nether_bridge"
+  ],
+  "chest": "deeper_delvings:nether_brick_coffer"
+}

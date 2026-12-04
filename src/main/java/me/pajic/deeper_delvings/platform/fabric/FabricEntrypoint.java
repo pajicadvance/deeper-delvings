@@ -4,6 +4,7 @@ package me.pajic.deeper_delvings.platform.fabric;
 
 import dev.kikugie.fletching_table.annotation.fabric.Entrypoint;
 import me.pajic.deeper_delvings.DeeperDelvings;
+import me.pajic.deeper_delvings.block.ModBlockEntities;
 import me.pajic.deeper_delvings.block.ModBlocks;
 import me.pajic.deeper_delvings.entity.FierySpiderSpawns;
 import me.pajic.deeper_delvings.entity.ModEntities;
@@ -11,13 +12,11 @@ import me.pajic.deeper_delvings.item.ModCreativeTabs;
 import me.pajic.deeper_delvings.item.ModItems;
 import me.pajic.deeper_delvings.mixin.entity.SpawnPlacementsInvoker;
 import me.pajic.deeper_delvings.pack.ModDataPacks;
+import me.pajic.deeper_delvings.worldgen.ModDataRegistries;
 import me.pajic.deeper_delvings.worldgen.ModStructures;
-import me.pajic.deeper_delvings.worldgen.bonuschest.BonusChestPlacement;
 import me.pajic.deeper_delvings.worldgen.dungeon.NetherDungeonFeature;
 import me.pajic.deeper_delvings.worldgen.dungeon.NetherDungeonType;
 import me.pajic.deeper_delvings.worldgen.placement.SpreadFilter;
-import me.pajic.deeper_delvings.worldgen.ore.OreSizeOverride;
-import me.pajic.deeper_delvings.worldgen.spawnrate.SpawnMultiplierOverride;
 import me.pajic.deeper_delvings.worldgen.spawnrate.SpawnRateMultipliers;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.biome.v1.BiomeModificationContext;
@@ -34,7 +33,6 @@ import net.fabricmc.loader.api.FabricLoader;
 import net.fabricmc.loader.api.ModContainer;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.network.chat.Component;
 import net.minecraft.util.random.Weighted;
 //~ if <26.2 'entity.EntityTypes;' -> 'entity.EntityType;'
 import net.minecraft.world.entity.EntityTypes;
@@ -54,6 +52,9 @@ public class FabricEntrypoint implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		ModBlocks.register((key, block) -> Registry.register(BuiltInRegistries.BLOCK, key, block));
+		ModBlockEntities.register((key, type) ->
+                Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, key, type)
+        );
 		ModEntities.register((key, type) ->
                 Registry.register(BuiltInRegistries.ENTITY_TYPE, key, type)
         );
@@ -118,13 +119,13 @@ public class FabricEntrypoint implements ModInitializer {
 		ModDataPacks.getPacks().forEach(pack -> ResourceLoader.registerBuiltinPack(
 				DeeperDelvings.id(pack.id()),
 				container,
-				Component.literal(pack.name()),
+				pack.name(),
 				pack.optional() ? PackActivationType.DEFAULT_ENABLED : PackActivationType.ALWAYS_ENABLED
 		));
-		DynamicRegistries.register(BonusChestPlacement.REGISTRY, BonusChestPlacement.CODEC);
-		DynamicRegistries.register(OreSizeOverride.REGISTRY, OreSizeOverride.CODEC);
-		DynamicRegistries.register(SpawnMultiplierOverride.REGISTRY, SpawnMultiplierOverride.CODEC);
-		ServerLifecycleEvents.SERVER_STARTING.register(server -> SpawnRateMultipliers.loadOverrides(server.registryAccess()));
+		ModDataRegistries.register(DynamicRegistries::register);
+		ServerLifecycleEvents.SERVER_STARTING.register(server ->
+                SpawnRateMultipliers.loadOverrides(server.registryAccess())
+        );
 	}
 }
 //?}

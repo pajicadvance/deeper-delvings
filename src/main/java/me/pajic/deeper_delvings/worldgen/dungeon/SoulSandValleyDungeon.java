@@ -76,7 +76,7 @@ public class SoulSandValleyDungeon {
         NetherDungeonUtil.placeSpawner(level, origin, type.spawnerMob(random));
         for (BlockPos offset : chestOffsets) {
             BlockPos pos = frame.at(offset.getX(), 0, offset.getZ());
-            NetherDungeonUtil.placeChest(level, pos, frame.facingInwards(Integer.signum(offset.getZ())), random, type.lootTable());
+            NetherDungeonUtil.placeChest(level, pos, frame.facingInwards(Integer.signum(offset.getZ())), random, type);
         }
         return true;
     }

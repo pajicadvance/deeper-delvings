@@ -6,5 +6,6 @@
   ],
   "space_blocks": "#deeper_delvings:ocean_monument_bonus_chest_space",
   "chance": 0.0025,
-  "loot_table": "deeper_delvings:chests/ocean_monument"
+  "loot_table": "deeper_delvings:chests/ocean_monument",
+  "chest_block": "deeper_delvings:overgrown_chest"
 }

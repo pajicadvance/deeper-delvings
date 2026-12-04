@@ -1,0 +1,7 @@
+{
+  "loot_tables": [
+    "minecraft:chests/ancient_city",
+    "minecraft:chests/ancient_city_ice_box"
+  ],
+  "chest": "deeper_delvings:deepslate_chest"
+}

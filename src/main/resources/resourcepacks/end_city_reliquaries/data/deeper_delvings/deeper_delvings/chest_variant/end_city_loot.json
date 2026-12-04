@@ -1,0 +1,6 @@
+{
+  "loot_tables": [
+    "minecraft:chests/end_city_treasure"
+  ],
+  "chest": "deeper_delvings:purpur_reliquary"
+}

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "S": "minecraft:soul_soil",
+    "T": "minecraft:soul_torch"
+  },
+  "pattern": [
+    " T ",
+    "S S",
+    "SSS"
+  ],
+  "result": {
+    "id": "deeper_delvings:soul_urn"
+  }
+}

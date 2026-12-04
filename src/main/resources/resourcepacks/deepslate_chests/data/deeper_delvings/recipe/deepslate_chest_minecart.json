@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "deeper_delvings:deepslate_chest",
+    "minecraft:minecart"
+  ],
+  "result": {
+    "id": "deeper_delvings:deepslate_chest_minecart"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "loot_tables": [
+    "minecraft:chests/ruined_portal"
+  ],
+  "chest": "deeper_delvings:golden_chest"
+}

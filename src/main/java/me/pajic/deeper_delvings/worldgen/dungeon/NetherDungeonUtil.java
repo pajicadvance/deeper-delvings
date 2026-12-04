@@ -5,7 +5,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.InclusiveRange;
 import net.minecraft.util.RandomSource;
@@ -19,7 +18,6 @@ import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.entity.SpawnerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.StructurePiece;
-import net.minecraft.world.level.storage.loot.LootTable;
 
 import java.util.Optional;
 import java.util.function.Predicate;
@@ -104,17 +102,17 @@ public class NetherDungeonUtil {
     }
 
     public static void placeChest(
-            WorldGenLevel level, BlockPos pos, Direction facing, RandomSource random, ResourceKey<LootTable> lootTable
+            WorldGenLevel level, BlockPos pos, Direction facing, RandomSource random, NetherDungeonType type
     ) {
-        level.setBlock(pos, Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, facing), 2);
-        RandomizableContainer.setBlockEntityLootTable(level, random, pos, lootTable);
+        level.setBlock(pos, type.chestBlock().defaultBlockState().setValue(ChestBlock.FACING, facing), 2);
+        RandomizableContainer.setBlockEntityLootTable(level, random, pos, type.lootTable());
     }
 
     public static void placeChestAgainstWall(
-            WorldGenLevel level, BlockPos pos, RandomSource random, ResourceKey<LootTable> lootTable
+            WorldGenLevel level, BlockPos pos, RandomSource random, NetherDungeonType type
     ) {
-        level.setBlock(pos, StructurePiece.reorient(level, pos, Blocks.CHEST.defaultBlockState()), 2);
-        RandomizableContainer.setBlockEntityLootTable(level, random, pos, lootTable);
+        level.setBlock(pos, StructurePiece.reorient(level, pos, type.chestBlock().defaultBlockState()), 2);
+        RandomizableContainer.setBlockEntityLootTable(level, random, pos, type.lootTable());
     }
 
     public static Direction facingTowardsCenter(int dx, int dz) {

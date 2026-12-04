@@ -4,7 +4,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import me.pajic.deeper_delvings.DeeperDelvings;
-import me.pajic.deeper_delvings.util.StructureGenUtil;
+import me.pajic.deeper_delvings.worldgen.mineshaft.MineshaftTypes;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePiecesBuilder;
 import net.minecraft.world.level.levelgen.structure.structures.MineshaftPieces;
@@ -37,7 +37,7 @@ public class MineshaftStructureMixin {
     ) {
         int result = original.call(builder, seaLevel, minY, random, offset);
         boolean startsBelowZero = room.getBoundingBox().minY() < 0;
-        boolean discard = type == StructureGenUtil.DEEPSLATE_MINESHAFT_TYPE ? !startsBelowZero :
+        boolean discard = type == MineshaftTypes.DEEPSLATE ? !startsBelowZero :
                 type == MineshaftStructure.Type.NORMAL && startsBelowZero && DeeperDelvings.CONFIG.deepslateMineshaftVariant.get();
         if (discard) builder.clear();
         return result;

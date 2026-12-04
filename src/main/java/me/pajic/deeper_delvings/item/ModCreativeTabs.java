@@ -2,6 +2,8 @@ package me.pajic.deeper_delvings.item;
 
 import me.pajic.deeper_delvings.DeeperDelvings;
 import me.pajic.deeper_delvings.block.ModBlocks;
+import me.pajic.deeper_delvings.block.VesselBlock;
+import me.pajic.deeper_delvings.worldgen.ChestVariant;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
@@ -33,6 +35,27 @@ public class ModCreativeTabs {
             insertions.add(new Insertion(
                     CreativeModeTabs.FUNCTIONAL_BLOCKS, Items.INFESTED_DEEPSLATE, blockItems(ModBlocks.INFESTED_MOSSY_DEEPSLATE_BRICKS)
             ));
+        }
+        List<Block> chests = new ArrayList<>();
+        List<Block> vessels = new ArrayList<>();
+        List<Item> minecarts = new ArrayList<>();
+        for (ChestVariant variant : ChestVariant.values()) {
+            if (!variant.enabled()) continue;
+            variant.blocks().forEach(block -> (block instanceof VesselBlock ? vessels : chests).add(block));
+            variant.minecarts().forEach(type -> minecarts.add(ModItems.minecartItem(type)));
+        }
+        if (!chests.isEmpty()) {
+            insertions.add(new Insertion(
+                    CreativeModeTabs.FUNCTIONAL_BLOCKS, Items.CHEST, blockItems(chests.toArray(Block[]::new))
+            ));
+        }
+        if (!vessels.isEmpty()) {
+            insertions.add(new Insertion(
+                    CreativeModeTabs.FUNCTIONAL_BLOCKS, Items.BARREL, blockItems(vessels.toArray(Block[]::new))
+            ));
+        }
+        if (!minecarts.isEmpty()) {
+            insertions.add(new Insertion(CreativeModeTabs.TOOLS_AND_UTILITIES, Items.CHEST_MINECART, minecarts));
         }
         if (DeeperDelvings.fierySpiderEnabled()) {
             insertions.add(new Insertion(

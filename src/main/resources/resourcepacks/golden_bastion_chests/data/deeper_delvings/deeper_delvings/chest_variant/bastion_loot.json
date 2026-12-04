@@ -1,0 +1,9 @@
+{
+  "loot_tables": [
+    "minecraft:chests/bastion_bridge",
+    "minecraft:chests/bastion_hoglin_stable",
+    "minecraft:chests/bastion_other",
+    "minecraft:chests/bastion_treasure"
+  ],
+  "chest": "deeper_delvings:golden_chest"
+}

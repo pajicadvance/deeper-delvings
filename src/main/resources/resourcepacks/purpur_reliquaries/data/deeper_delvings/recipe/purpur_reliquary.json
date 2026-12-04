@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "C": "minecraft:popped_chorus_fruit",
+    "P": "minecraft:purpur_block",
+    "R": "minecraft:purpur_pillar"
+  },
+  "pattern": [
+    "RPR",
+    "PCP",
+    "RPR"
+  ],
+  "result": {
+    "id": "deeper_delvings:purpur_reliquary"
+  }
+}
