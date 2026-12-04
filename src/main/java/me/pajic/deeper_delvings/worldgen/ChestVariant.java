@@ -49,12 +49,17 @@ public enum ChestVariant {
     DEEPSLATE("deepslate_chests", List.of(
             new Member<>(ModBlocks.DEEPSLATE_CHEST, "deepslate_chest",
                     options -> options.deepslateChest,
-                    () -> config().deepslateDungeonVariant.get() || options().deepslateAncientCityChests.get())
+                    () -> options().deepslateAncientCityChests.get())
     ), List.of(
             new Member<>(ModEntities.DEEPSLATE_CHEST_MINECART, "deepslate_chest_minecart",
                     options -> options.deepslateChestMinecart,
                     () -> config().deepslateMineshaftVariant.get())
     )),
+    MOSSY_DEEPSLATE("mossy_deepslate_chests", List.of(
+            new Member<>(ModBlocks.MOSSY_DEEPSLATE_CHEST, "mossy_deepslate_chest",
+                    options -> options.mossyDeepslateChest,
+                    () -> config().deepslateDungeonVariant.get())
+    ), List.of()),
     SOUL_URN("soul_urns", List.of(
             new Member<>(ModBlocks.SOUL_URN, "soul_urn",
                     options -> options.soulUrn,

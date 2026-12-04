@@ -14,7 +14,7 @@ Mineshafts that start at deepslate levels are replaced with deepslate mineshafts
 
 ## Deepslate dungeons
 
-Dungeons at deepslate levels are built from cobbled deepslate and mossy cobbled deepslate, and their deepslate chests hold vanilla dungeon loot plus a small balanced extra pool.
+Dungeons at deepslate levels are built from cobbled deepslate and mossy cobbled deepslate, and their mossy deepslate chests hold vanilla dungeon loot plus a small balanced extra pool.
 
 ![deepslate_dungeon](https://raw.githubusercontent.com/pajicadvance/deeper-delvings/refs/heads/main/images/deepslate_dungeon.webp)
 
@@ -56,7 +56,8 @@ Mossy deepslate counterparts of the vanilla mossy blocks - mossy cobbled deepsla
 ## Chest variants
 
 - **Crimson and warped chests**: Chests and chest minecarts made from crimson and warped wood, crafted like their vanilla counterparts using crimson or warped planks. They generate in crimson and warped dungeons and mineshafts.
-- **Deepslate chests**: Chests and chest minecarts with deepslate tile panels, crafted from a chest surrounded by cobbled deepslate. They generate in deepslate dungeons and mineshafts, and replace chests in ancient cities.
+- **Deepslate chests**: Chests and chest minecarts with deepslate tile panels, crafted from a chest surrounded by cobbled deepslate. They generate in deepslate mineshafts and replace chests in ancient cities.
+- **Mossy deepslate chests**: Deepslate chests overgrown with moss, crafted from a chest surrounded by mossy cobbled deepslate. They generate in deepslate dungeons.
 - **Mossy chests**: Oak chests overgrown with moss, crafted from a chest and a moss block. They replace chests in dungeons, jungle temples and strongholds.
 - **Overgrown chests**: Waterlogged oak chests covered in seagrass, crafted from a chest and seagrass. They replace chests in shipwrecks, ocean ruins and buried treasure.
 - **Golden chests**: Chests crafted from a regular chest surrounded by gold ingots. They replace chests in bastion remnants and ruined portals.

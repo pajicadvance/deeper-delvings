@@ -59,7 +59,7 @@ public class MonsterRoomFeatureMixin {
             BlockState original, @Local(argsOnly = true, name = "origin") BlockPos origin
     ) {
         if (DeepslateDungeon.useDeepslateVariant(origin)) {
-            return ChestVariants.copyChestProperties(ChestVariants.configuredChest(ModBlocks.DEEPSLATE_CHEST), original);
+            return ChestVariants.copyChestProperties(ChestVariants.configuredChest(ModBlocks.MOSSY_DEEPSLATE_CHEST), original);
         }
         return original;
     }

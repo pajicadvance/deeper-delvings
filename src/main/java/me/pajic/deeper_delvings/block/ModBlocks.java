@@ -97,6 +97,20 @@ public class ModBlocks {
                     .sound(SoundType.POLISHED_DEEPSLATE)
                     .requiresCorrectToolForDrops()
     );
+    public static final Block MOSSY_DEEPSLATE_CHEST = create("mossy_deepslate_chest",
+            properties -> new ModChestBlock(
+                    DeeperDelvings.id("mossy_deepslate"),
+                    SoundEvents.COPPER_CHEST_OXIDIZED_OPEN,
+                    SoundEvents.COPPER_CHEST_OXIDIZED_CLOSE,
+                    properties
+            ),
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.DEEPSLATE)
+                    .instrument(NoteBlockInstrument.BASEDRUM)
+                    .strength(3.5F, 6.0F)
+                    .sound(SoundType.POLISHED_DEEPSLATE)
+                    .requiresCorrectToolForDrops()
+    );
 
     public static final Block SOUL_URN = create("soul_urn",
             properties -> new VesselBlock(VesselType.SOUL_URN, properties),

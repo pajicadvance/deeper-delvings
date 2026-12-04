@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/template_chest",
+  "textures": {
+    "particle": "deeper_delvings:block/mossy_cobbled_deepslate"
+  }
+}

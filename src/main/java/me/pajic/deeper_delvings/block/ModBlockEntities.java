@@ -13,7 +13,7 @@ public class ModBlockEntities {
     public static final BlockEntityType<ModChestBlockEntity> CHEST = MultiLoaderUtil.INSTANCE.createBlockEntityType(
             ModChestBlockEntity::new,
             ModBlocks.CRIMSON_CHEST, ModBlocks.WARPED_CHEST, ModBlocks.GOLDEN_CHEST,
-            ModBlocks.DEEPSLATE_CHEST, ModBlocks.MOSSY_CHEST, ModBlocks.OVERGROWN_CHEST
+            ModBlocks.DEEPSLATE_CHEST, ModBlocks.MOSSY_DEEPSLATE_CHEST, ModBlocks.MOSSY_CHEST, ModBlocks.OVERGROWN_CHEST
     );
 
     public static final BlockEntityType<VesselBlockEntity> VESSEL = MultiLoaderUtil.INSTANCE.createBlockEntityType(

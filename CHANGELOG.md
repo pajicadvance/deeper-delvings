@@ -10,7 +10,8 @@
 
 ### Chest variants
 - **Crimson and warped chests**: Chests and chest minecarts made from crimson and warped wood, crafted like their vanilla counterparts using crimson or warped planks. They generate in crimson and warped dungeons and mineshafts.
-- **Deepslate chests**: Chests and chest minecarts with deepslate tile panels, crafted from a chest surrounded by cobbled deepslate. They generate in deepslate dungeons and mineshafts, and replace chests in ancient cities.
+- **Deepslate chests**: Chests and chest minecarts with deepslate tile panels, crafted from a chest surrounded by cobbled deepslate. They generate in deepslate mineshafts and replace chests in ancient cities.
+- **Mossy deepslate chests**: Deepslate chests overgrown with moss, crafted from a chest surrounded by mossy cobbled deepslate. They generate in deepslate dungeons.
 - **Mossy chests**: Oak chests overgrown with moss, crafted from a chest and a moss block. They replace chests in dungeons, jungle temples and strongholds.
 - **Overgrown chests**: Waterlogged oak chests covered in seagrass, crafted from a chest and seagrass. They replace chests in shipwrecks, ocean ruins and buried treasure.
 - **Golden chests**: Chests crafted from a regular chest surrounded by gold ingots. They replace chests in bastion remnants and ruined portals.
@@ -18,7 +19,7 @@
 - **Soul urns**: Urns crafted from soul soil and a soul torch that hold as much as a chest and release souls when opened. They generate in soul sand valley dungeons.
 - **Basalt crucibles**: Polished basalt vessels with a molten core, crafted from polished basalt around a magma block, that hold as much as a chest, glow faintly and light up when opened. They generate in basalt delta dungeons.
 - **Purpur reliquaries**: Purpur caskets with pillar corners and end rod finials, crafted from purpur blocks and purpur pillars around popped chorus fruit, that hold as much as a chest. Their lid floats up when opened, releasing end rod sparks and a soft glow. They replace chests in end cities and end ships.
-- Added config options to use chests and chest minecarts from other mods in place of the crimson, warped, golden, deepslate, mossy and overgrown variants, the soul urn, the basalt crucible, the nether brick coffer and the purpur reliquary. Each variant is disabled when all features that use it are disabled.
+- Added config options to use chests and chest minecarts from other mods in place of the crimson, warped, golden, deepslate, mossy deepslate, mossy and overgrown variants, the soul urn, the basalt crucible, the nether brick coffer and the purpur reliquary. Each variant is disabled when all features that use it are disabled.
 - Structure chest replacements are data driven through chest variant rules, so data packs can replace chests and chest minecarts in any structure or placed feature, or by loot table. Rules are checked by priority, which defaults to 1000. The golden, deepslate, mossy, overgrown, nether brick coffer and purpur reliquary replacements are built-in rule data packs that are enabled when their config option is on.
 
 ### Other changes

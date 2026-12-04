@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "D": "deeper_delvings:mossy_cobbled_deepslate",
+    "C": "minecraft:chest"
+  },
+  "pattern": [
+    "DDD",
+    "DCD",
+    "DDD"
+  ],
+  "result": {
+    "id": "deeper_delvings:mossy_deepslate_chest"
+  }
+}

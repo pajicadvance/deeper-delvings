@@ -90,6 +90,8 @@ public class ModConfig extends Config {
         @RequiresAction(action = Action.RESTART)
         public ValidatedIdentifier deepslateChest = ConfigUtil.chestBlock(DeeperDelvings.id("deepslate_chest"));
         @RequiresAction(action = Action.RESTART)
+        public ValidatedIdentifier mossyDeepslateChest = ConfigUtil.chestBlock(DeeperDelvings.id("mossy_deepslate_chest"));
+        @RequiresAction(action = Action.RESTART)
         public ValidatedIdentifier mossyChest = ConfigUtil.chestBlock(DeeperDelvings.id("mossy_chest"));
         @RequiresAction(action = Action.RESTART)
         public ValidatedIdentifier overgrownChest = ConfigUtil.chestBlock(DeeperDelvings.id("overgrown_chest"));
