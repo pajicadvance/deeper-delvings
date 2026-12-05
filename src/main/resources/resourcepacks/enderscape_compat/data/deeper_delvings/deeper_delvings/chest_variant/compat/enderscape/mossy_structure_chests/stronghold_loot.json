@@ -1,0 +1,12 @@
+{
+  "loot_tables": [
+    "enderscape:stronghold/chest/altar",
+    "enderscape:stronghold/chest/armory",
+    "enderscape:stronghold/chest/bedroom",
+    "enderscape:stronghold/chest/garden",
+    "enderscape:stronghold/chest/library",
+    "enderscape:stronghold/chest/mansion",
+    "enderscape:stronghold/chest/secret"
+  ],
+  "chest": "deeper_delvings:mossy_chest"
+}

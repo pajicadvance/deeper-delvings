@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "enderscape:end_city",
+      "required": false
+    },
+    {
+      "id": "enderscape:end_haven",
+      "required": false
+    },
+    {
+      "id": "enderscape:mirestone_ruins",
+      "required": false
+    }
+  ]
+}

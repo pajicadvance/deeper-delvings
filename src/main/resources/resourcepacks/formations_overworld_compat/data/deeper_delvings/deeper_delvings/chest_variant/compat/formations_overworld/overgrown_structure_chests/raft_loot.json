@@ -1,0 +1,6 @@
+{
+  "loot_tables": [
+    "formationsoverworld:raft"
+  ],
+  "chest": "deeper_delvings:overgrown_chest"
+}

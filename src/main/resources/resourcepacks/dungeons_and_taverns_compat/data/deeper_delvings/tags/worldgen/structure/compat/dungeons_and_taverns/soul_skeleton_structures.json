@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "nova_structures:nether_skeleton_camp_soul",
+      "required": false
+    },
+    {
+      "id": "nova_structures:nether_skeleton_tower_soul",
+      "required": false
+    }
+  ]
+}

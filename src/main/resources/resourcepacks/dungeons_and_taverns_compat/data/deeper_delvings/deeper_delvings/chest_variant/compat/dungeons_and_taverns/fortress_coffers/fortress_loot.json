@@ -1,0 +1,10 @@
+{
+  "loot_tables": [
+    "minecraft:chests/nether_fortress/fort_inside",
+    "minecraft:chests/nether_fortress/fort_inside_generic",
+    "nova_structures:chests/nether_fortress_overhaul/fortress_overhaul",
+    "nova_structures:chests/nether_fortress_overhaul/skeleton_supply",
+    "nova_structures:chests/nether_tower/nether_fort_tower_chart_lesser"
+  ],
+  "chest": "deeper_delvings:nether_brick_coffer"
+}

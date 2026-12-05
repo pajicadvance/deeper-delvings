@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "nova_structures:conduit_ruin",
+      "required": false
+    },
+    {
+      "id": "nova_structures:small_conduit_ruin_cold",
+      "required": false
+    },
+    {
+      "id": "nova_structures:small_conduit_ruin_warm",
+      "required": false
+    }
+  ]
+}

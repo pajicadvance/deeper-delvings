@@ -1,7 +1,9 @@
 package me.pajic.deeper_delvings.gametest;
 
+import me.pajic.deeper_delvings.DeeperDelvings;
 import me.pajic.deeper_delvings.block.ModBlocks;
 import me.pajic.deeper_delvings.entity.ModEntities;
+import me.pajic.deeper_delvings.pack.ModDataPacks;
 import me.pajic.deeper_delvings.worldgen.ChestVariants;
 import me.pajic.deeper_delvings.worldgen.chest.ChestRuleContext;
 import me.pajic.deeper_delvings.worldgen.chest.ChestVariantRules;
@@ -10,6 +12,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
@@ -55,6 +58,37 @@ public class ChestRuleGameTests {
         assertReplacement(helper, CHEST, vanillaLoot("buried_treasure"), ModBlocks.OVERGROWN_CHEST);
         assertReplacement(helper, CHEST, vanillaLoot("simple_dungeon"), Blocks.CHEST);
         assertReplacement(helper, CHEST, vanillaLoot("desert_pyramid"), Blocks.CHEST);
+        helper.succeed();
+    }
+
+    @GameTest
+    public void compatLootTableRulesReplaceChests(GameTestHelper helper) {
+        assertReplacement(helper, CHEST, compatLoot("clifftree:chests/shipwreck_map"), ModBlocks.OVERGROWN_CHEST);
+        assertReplacement(helper, CHEST, compatLoot("enderscape:stronghold/chest/altar"), ModBlocks.MOSSY_CHEST);
+        assertReplacement(helper, CHEST, compatLoot("enderscape:mirestone_ruins/chest"), ModBlocks.PURPUR_RELIQUARY);
+        assertReplacement(helper, CHEST, compatLoot("nova_structures:chests/surface_dungeon/main_loot"), ModBlocks.MOSSY_CHEST);
+        assertReplacement(helper, CHEST, compatLoot("nova_structures:chests/stronghold/library_eye"), ModBlocks.MOSSY_CHEST);
+        assertReplacement(helper, CHEST, compatLoot("nova_structures:chests/conduit_ruin/conduit_ruin_big"), ModBlocks.OVERGROWN_CHEST);
+        assertReplacement(helper, CHEST, compatLoot("nova_structures:chests/piglin_outstation/outstation_treasure"), ModBlocks.GOLDEN_CHEST);
+        assertReplacement(helper, CHEST, compatLoot("nova_structures:chests/ancient_city_house"), ModBlocks.DEEPSLATE_CHEST);
+        assertReplacement(helper, CHEST, compatLoot("minecraft:chests/nether_fortress/fort_inside"), ModBlocks.NETHER_BRICK_COFFER);
+        assertReplacement(helper, CHEST, compatLoot("nova_structures:chests/nether_tower/nether_crimson_tower_chart_lesser"), ModBlocks.CRIMSON_CHEST);
+        assertReplacement(helper, CHEST, compatLoot("nova_structures:chests/nether_tower/nether_warped_tower_chart_lesser"), ModBlocks.WARPED_CHEST);
+        assertReplacement(helper, CHEST, compatLoot("nova_structures:chests/nether_tower/nether_soul_tower_chart_lesser"), ModBlocks.SOUL_URN);
+        assertReplacement(helper, CHEST, compatLoot("nova_structures:chests/end_castle/supply"), ModBlocks.PURPUR_RELIQUARY);
+        assertReplacement(helper, CHEST, compatLoot("formationsnether:sphere_cage/piglin"), ModBlocks.GOLDEN_CHEST);
+        assertReplacement(helper, CHEST, compatLoot("formationsoverworld:raft"), ModBlocks.OVERGROWN_CHEST);
+        assertReplacement(helper, CHEST, compatLoot("nova_structures:chests/dungeon_1"), Blocks.CHEST);
+        helper.succeed();
+    }
+
+    @GameTest
+    public void compatRulesNeedTheirVariantPack(GameTestHelper helper) {
+        helper.assertTrue(ModDataPacks.compatRuleEnabled(DeeperDelvings.id("compat/mod/golden_bastion_chests/rule")), "Enabled pack gate was rejected");
+        helper.assertFalse(ModDataPacks.compatRuleEnabled(DeeperDelvings.id("compat/mod/woodland_mansion_bonus_chests/rule")), "Disabled pack gate was accepted");
+        helper.assertFalse(ModDataPacks.compatRuleEnabled(DeeperDelvings.id("compat/mod/unknown_pack/rule")), "Unknown pack gate was accepted");
+        helper.assertTrue(ModDataPacks.compatRuleEnabled(DeeperDelvings.id("compat/rule")), "Ungated compat rule was rejected");
+        helper.assertTrue(ModDataPacks.compatRuleEnabled(Identifier.fromNamespaceAndPath("other", "compat/mod/unknown_pack/rule")), "Rule from another namespace was rejected");
         helper.succeed();
     }
 
@@ -220,6 +254,10 @@ public class ChestRuleGameTests {
 
     private static ResourceKey<LootTable> loot(String name) {
         return TestWorldgen.lootTable("deeper_delvings_test:chests/" + name);
+    }
+
+    private static ResourceKey<LootTable> compatLoot(String id) {
+        return TestWorldgen.lootTable(id);
     }
 
     private static ResourceKey<LootTable> vanillaLoot(String name) {

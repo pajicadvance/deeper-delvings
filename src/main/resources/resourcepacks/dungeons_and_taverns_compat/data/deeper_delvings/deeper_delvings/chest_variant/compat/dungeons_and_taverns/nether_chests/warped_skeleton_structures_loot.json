@@ -1,0 +1,6 @@
+{
+  "loot_tables": [
+    "nova_structures:chests/nether_tower/nether_warped_tower_chart_lesser"
+  ],
+  "chest": "deeper_delvings:warped_chest"
+}

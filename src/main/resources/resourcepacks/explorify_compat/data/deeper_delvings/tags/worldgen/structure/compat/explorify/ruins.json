@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "explorify:mausoleum",
+      "required": false
+    },
+    {
+      "id": "explorify:ruins",
+      "required": false
+    }
+  ]
+}

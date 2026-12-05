@@ -1,0 +1,20 @@
+{
+  "values": [
+    {
+      "id": "nova_structures:surface_dungeon_default",
+      "required": false
+    },
+    {
+      "id": "nova_structures:surface_dungeon_desert",
+      "required": false
+    },
+    {
+      "id": "nova_structures:surface_dungeon_snowy",
+      "required": false
+    },
+    {
+      "id": "nova_structures:surface_dungeon_swamp",
+      "required": false
+    }
+  ]
+}

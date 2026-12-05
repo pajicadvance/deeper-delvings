@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "nova_structures:nether_skeleton_camp_fort",
+      "required": false
+    },
+    {
+      "id": "nova_structures:nether_skeleton_tower_fort",
+      "required": false
+    }
+  ]
+}

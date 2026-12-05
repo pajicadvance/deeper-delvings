@@ -1,0 +1,15 @@
+{
+  "loot_tables": [
+    "nova_structures:chests/jungle_temple_treasure",
+    "nova_structures:chests/stronghold/altar",
+    "nova_structures:chests/stronghold/base",
+    "nova_structures:chests/stronghold/bedroom",
+    "nova_structures:chests/stronghold/forge",
+    "nova_structures:chests/stronghold/jail_cell",
+    "nova_structures:chests/stronghold/library_bookshelf",
+    "nova_structures:chests/stronghold/library_eye",
+    "nova_structures:chests/stronghold/library_lesser",
+    "nova_structures:chests/stronghold/supplies"
+  ],
+  "chest": "deeper_delvings:mossy_chest"
+}

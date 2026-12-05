@@ -1,0 +1,8 @@
+{
+  "loot_tables": [
+    "nova_structures:chests/conduit_ruin/conduit_ruin_big",
+    "nova_structures:chests/conduit_ruin/conduit_ruin_main",
+    "nova_structures:chests/conduit_ruin/conduit_ruin_small"
+  ],
+  "chest": "deeper_delvings:overgrown_chest"
+}

@@ -40,7 +40,7 @@ public class DeepslateMineshaftDecorator {
     private static final float CHEST_MINECART_MULTIPLIER = 2F;
 
     public static BlockState lantern(StructurePiece piece, BlockState torch) {
-        if (WALL_LANTERNS_LOADED) {
+        if (WALL_LANTERNS_LOADED && DeeperDelvings.CONFIG.modIntegration.lanternsBelongOnWallsCompat.get()) {
             Mirror mirror = piece.getMirror() == null ? Mirror.NONE : piece.getMirror();
             Rotation rotation = piece.getRotation() == null ? Rotation.NONE : piece.getRotation();
             Direction facing = torch.mirror(mirror).rotate(rotation).getValue(WallTorchBlock.FACING);

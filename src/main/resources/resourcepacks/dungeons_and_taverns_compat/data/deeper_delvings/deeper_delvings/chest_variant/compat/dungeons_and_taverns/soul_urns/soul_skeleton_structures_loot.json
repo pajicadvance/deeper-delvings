@@ -1,0 +1,6 @@
+{
+  "loot_tables": [
+    "nova_structures:chests/nether_tower/nether_soul_tower_chart_lesser"
+  ],
+  "chest": "deeper_delvings:soul_urn"
+}

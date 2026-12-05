@@ -1,0 +1,6 @@
+{
+  "loot_tables": [
+    "nova_structures:chests/surface_dungeon/main_loot"
+  ],
+  "chest": "deeper_delvings:mossy_chest"
+}

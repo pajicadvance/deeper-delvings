@@ -1,0 +1,7 @@
+{
+  "loot_tables": [
+    "formationsnether:blackstone_remnant",
+    "formationsnether:sphere_cage/piglin"
+  ],
+  "chest": "deeper_delvings:golden_chest"
+}

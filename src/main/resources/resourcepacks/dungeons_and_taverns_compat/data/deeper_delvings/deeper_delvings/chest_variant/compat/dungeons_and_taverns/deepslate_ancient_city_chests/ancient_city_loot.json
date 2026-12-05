@@ -1,0 +1,12 @@
+{
+  "loot_tables": [
+    "nova_structures:chests/ancient_city",
+    "nova_structures:chests/ancient_city_house",
+    "nova_structures:chests/ancient_city_ice_box",
+    "nova_structures:chests/ancient_city_music_disc",
+    "nova_structures:chests/ancient_city_overhaul_house",
+    "nova_structures:chests/ancient_city_overhaul_temple",
+    "nova_structures:chests/ancient_city_redstone_lab"
+  ],
+  "chest": "deeper_delvings:deepslate_chest"
+}

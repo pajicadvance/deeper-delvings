@@ -1,0 +1,9 @@
+{
+  "loot_tables": [
+    "nova_structures:chests/piglin_outstation/outstation_generic",
+    "nova_structures:chests/piglin_outstation/outstation_treasure",
+    "nova_structures:chests/piglin_outstation/outstation_tower",
+    "nova_structures:chests/piglin_camp/piglin_camp_chart"
+  ],
+  "chest": "deeper_delvings:golden_chest"
+}

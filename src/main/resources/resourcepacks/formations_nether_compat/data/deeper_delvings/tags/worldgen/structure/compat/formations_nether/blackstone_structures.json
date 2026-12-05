@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "formationsnether:blackstone_castle",
+      "required": false
+    },
+    {
+      "id": "formationsnether:blackstone_remnant",
+      "required": false
+    }
+  ]
+}

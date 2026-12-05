@@ -136,15 +136,29 @@ public class ModConfig extends Config {
 	}
 
 	public static class ModIntegration extends ConfigSection {
-		@RequiresAction(action = Action.RESTART)
-		public ValidatedList<Identifier> fierySpiderBiomes = ConfigUtil.suggestingIdentifier(
-				Identifier.fromNamespaceAndPath("clifftree", "inferno"),
-				ValidatedIdentifier.ofDynamicKey(
+        @RequiresAction(action = Action.RESTART)
+        public ValidatedList<Identifier> fierySpiderBiomes = ConfigUtil.suggestingIdentifier(
+                Identifier.fromNamespaceAndPath("clifftree", "inferno"),
+                ValidatedIdentifier.ofDynamicKey(
                         Registries.BIOME,
                         "deeper_delvings_biomes",
                         (id, b) -> true
                 ).getAllowableIds()::get
-		).toList(Identifier.fromNamespaceAndPath("clifftree", "inferno"));
+        ).toList(Identifier.fromNamespaceAndPath("clifftree", "inferno"));
+        @RequiresAction(action = Action.RESTART)
+        public ValidatedBoolean lanternsBelongOnWallsCompat = new ValidatedBoolean();
+		@RequiresAction(action = Action.RESTART)
+		public ValidatedBoolean cliffTreeCompat = new ValidatedBoolean();
+		@RequiresAction(action = Action.RESTART)
+		public ValidatedBoolean dungeonsAndTavernsCompat = new ValidatedBoolean();
+		@RequiresAction(action = Action.RESTART)
+		public ValidatedBoolean enderscapeCompat = new ValidatedBoolean();
+		@RequiresAction(action = Action.RESTART)
+		public ValidatedBoolean explorifyCompat = new ValidatedBoolean();
+		@RequiresAction(action = Action.RESTART)
+		public ValidatedBoolean formationsNetherCompat = new ValidatedBoolean();
+		@RequiresAction(action = Action.RESTART)
+		public ValidatedBoolean formationsOverworldCompat = new ValidatedBoolean();
 	}
 
 	public static class Misc extends ConfigSection {

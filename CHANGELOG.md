@@ -21,6 +21,7 @@
 - **Purpur reliquaries**: Purpur caskets with pillar corners and end rod finials, crafted from purpur blocks and purpur pillars around popped chorus fruit, that hold as much as a chest. Their lid floats up when opened, releasing end rod sparks and a soft glow. They replace chests in end cities and end ships.
 - Added config options to use chests and chest minecarts from other mods in place of the variants from the mod. Each variant is disabled when all features that use it are disabled.
 - Structure chest replacements are data driven through chest variant rules, so data packs can replace chests and chest minecarts in any structure or placed feature, or by loot table. Rules are checked by priority, which defaults to 1000. The golden, deepslate, mossy, overgrown, nether brick coffer and purpur reliquary replacements are built-in rule data packs that are enabled when their config option is on.
+- The mod comes with built-in chest replacement datapacks for CliffTree, Enderscape, Dungeons and Taverns main pack + vanilla structure overhauls, Explorify, Formations Nether and Formations Overworld, which are toggleable in the config.
 
 ### Other changes
 - Bonus chests are now data driven, so data packs can add bonus chests to any structure. The woodland mansion and ocean monument configs moved to built-in data packs that are enabled by default when their config option is on.

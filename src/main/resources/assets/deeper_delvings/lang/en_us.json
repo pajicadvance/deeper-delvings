@@ -98,6 +98,20 @@
   "deeper_delvings.config.modIntegration": "Mod integration",
   "deeper_delvings.config.modIntegration.fierySpiderBiomes": "Fiery Spider biomes",
   "deeper_delvings.config.modIntegration.fierySpiderBiomes.desc": "Biomes in which spider spawns are replaced with Fiery Spiders. Adding any biome enables the Fiery Spider.",
+  "deeper_delvings.config.modIntegration.lanternsBelongOnWallsCompat": "Lanterns Belong on Walls compatibility",
+  "deeper_delvings.config.modIntegration.lanternsBelongOnWallsCompat.desc": "Deepslate mineshafts use wall lanterns from Lanterns Belong on Walls instead of hanging lanterns when the mod is installed.",
+  "deeper_delvings.config.modIntegration.cliffTreeCompat": "CliffTree compatibility",
+  "deeper_delvings.config.modIntegration.cliffTreeCompat.desc": "Provides the CliffTree compatibility data pack, which uses chest variants in CliffTree structures.",
+  "deeper_delvings.config.modIntegration.dungeonsAndTavernsCompat": "Dungeons and Taverns compatibility",
+  "deeper_delvings.config.modIntegration.dungeonsAndTavernsCompat.desc": "Provides the Dungeons and Taverns compatibility data pack, which uses chest variants in Dungeons and Taverns structures, including its vanilla structure overhauls.",
+  "deeper_delvings.config.modIntegration.enderscapeCompat": "Enderscape compatibility",
+  "deeper_delvings.config.modIntegration.enderscapeCompat.desc": "Provides the Enderscape compatibility data pack, which uses chest variants in Enderscape structures.",
+  "deeper_delvings.config.modIntegration.explorifyCompat": "Explorify compatibility",
+  "deeper_delvings.config.modIntegration.explorifyCompat.desc": "Provides the Explorify compatibility data pack, which uses chest variants in Explorify structures.",
+  "deeper_delvings.config.modIntegration.formationsNetherCompat": "Formations Nether compatibility",
+  "deeper_delvings.config.modIntegration.formationsNetherCompat.desc": "Provides the Formations Nether compatibility data pack, which uses chest variants in Formations Nether structures.",
+  "deeper_delvings.config.modIntegration.formationsOverworldCompat": "Formations Overworld compatibility",
+  "deeper_delvings.config.modIntegration.formationsOverworldCompat.desc": "Provides the Formations Overworld compatibility data pack, which uses chest variants in Formations Overworld structures.",
 
   "deeper_delvings.config.misc": "Miscellaneous",
   "deeper_delvings.config.misc.caveAmbientSoundFrequency": "Cave ambient sound frequency",
@@ -158,5 +172,11 @@
   "pack.deeper_delvings.soul_urns": "Soul urns",
   "pack.deeper_delvings.basalt_crucibles": "Basalt crucibles",
   "pack.deeper_delvings.nether_brick_coffers": "Nether brick coffers",
-  "pack.deeper_delvings.purpur_reliquaries": "Purpur reliquaries"
+  "pack.deeper_delvings.purpur_reliquaries": "Purpur reliquaries",
+  "pack.deeper_delvings.clifftree_compat": "CliffTree compatibility",
+  "pack.deeper_delvings.dungeons_and_taverns_compat": "Dungeons and Taverns compatibility",
+  "pack.deeper_delvings.enderscape_compat": "Enderscape compatibility",
+  "pack.deeper_delvings.explorify_compat": "Explorify compatibility",
+  "pack.deeper_delvings.formations_nether_compat": "Formations Nether compatibility",
+  "pack.deeper_delvings.formations_overworld_compat": "Formations Overworld compatibility"
 }

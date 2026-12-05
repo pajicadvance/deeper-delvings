@@ -72,6 +72,21 @@ Chests and chest minecarts from other mods can be used in place of any chest var
 
 ![chest_variants_nether_end](https://raw.githubusercontent.com/pajicadvance/deeper-delvings/refs/heads/main/images/chest_variants_nether_end.webp)
 
+## Mod integration
+
+- [CliffTree](https://modrinth.com/datapack/clifftree): Fiery Spiders replace spider spawns in the Inferno cave biome by default
+- [Lanterns Belong on Walls](https://modrinth.com/mod/lanterns-bow): Lanterns in deepslate mineshafts are placed on the side of planks on the support beams instead of hanging from the ceiling
+
+The mod contains chest replacement datapacks for the following mods/datapacks:
+- [CliffTree](https://modrinth.com/datapack/clifftree)
+- Dungeons and Taverns ([main pack](https://modrinth.com/datapack/dungeons-and-taverns) + [vanilla structure overhauls](https://modrinth.com/user/NovaWostra))
+- [Enderscape](https://modrinth.com/mod/enderscape)
+- [Explorify](https://modrinth.com/datapack/explorify)
+- [Formations Nether](https://modrinth.com/mod/formations-nether)
+- [Formations Overworld](https://modrinth.com/mod/formations-overworld)
+
+These replace vanilla chests in structures from those mods with Deeper Delvings variants where appropriate. Each mod compatibility pack is toggleable in the config.
+
 ## Other features
 
 - **Bonus chests**: Place extra loot chests at random enclosed spots inside structures. Woodland mansions and ocean monuments are supported out of the box, but disabled by default. Data packs can add bonus chests to any structure, see data-driven features.

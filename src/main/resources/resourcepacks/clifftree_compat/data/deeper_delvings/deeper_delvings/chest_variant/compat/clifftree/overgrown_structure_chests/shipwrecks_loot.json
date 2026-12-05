@@ -1,0 +1,7 @@
+{
+  "loot_tables": [
+    "clifftree:chests/shipwreck_map",
+    "clifftree:chests/beached_treasure"
+  ],
+  "chest": "deeper_delvings:overgrown_chest"
+}

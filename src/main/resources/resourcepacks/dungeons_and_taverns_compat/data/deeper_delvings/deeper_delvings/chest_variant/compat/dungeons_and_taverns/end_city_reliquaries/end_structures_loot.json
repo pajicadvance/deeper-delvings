@@ -1,0 +1,6 @@
+{
+  "loot_tables": [
+    "nova_structures:chests/end_castle/supply"
+  ],
+  "chest": "deeper_delvings:purpur_reliquary"
+}

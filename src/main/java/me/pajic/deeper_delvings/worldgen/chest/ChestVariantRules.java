@@ -1,5 +1,6 @@
 package me.pajic.deeper_delvings.worldgen.chest;
 
+import me.pajic.deeper_delvings.pack.ModDataPacks;
 import me.pajic.deeper_delvings.util.RegistryUtil;
 import me.pajic.deeper_delvings.worldgen.ChestVariants;
 import net.minecraft.core.Holder;
@@ -93,7 +94,9 @@ public class ChestVariantRules {
         if (registry.isEmpty()) return EMPTY;
         Index current = index;
         if (current.registry == registry.get()) return current;
-        List<ChestVariantRule> rules = RegistryUtil.sortByPriority(registry.get(), ChestVariantRule::priority);
+        List<ChestVariantRule> rules = RegistryUtil.sortByPriority(
+                registry.get(), ChestVariantRule::priority, ModDataPacks::compatRuleEnabled
+        );
         Set<Block> blocks = new HashSet<>();
         Set<EntityType<?>> minecarts = new HashSet<>();
         for (ChestVariantRule rule : rules) {

@@ -1,0 +1,6 @@
+{
+  "loot_tables": [
+    "nova_structures:chests/nether_tower/nether_crimson_tower_chart_lesser"
+  ],
+  "chest": "deeper_delvings:crimson_chest"
+}

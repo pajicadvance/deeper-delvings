@@ -19,6 +19,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
@@ -52,6 +53,24 @@ public class DataDrivenGameTests {
         assertEntry(helper, access, Registries.STRUCTURE_SET, "deeper_delvings:deepslate_mineshafts");
         assertEntry(helper, access, Registries.STRUCTURE_SET, "deeper_delvings:crimson_mineshafts");
         assertEntry(helper, access, Registries.STRUCTURE_SET, "deeper_delvings:warped_mineshafts");
+        helper.succeed();
+    }
+
+    @GameTest
+    public void compatPacksAreLoaded(GameTestHelper helper) {
+        RegistryAccess access = helper.getLevel().registryAccess();
+        helper.assertTrue(registry(access, ChestVariantRule.REGISTRY).keySet().stream()
+                .filter(id -> id.getNamespace().equals(DeeperDelvings.MOD_ID) && id.getPath().startsWith("compat/"))
+                .count() == 32, "Compat chest rules did not all load");
+        for (String mod : List.of(
+                "clifftree", "dungeons_and_taverns", "enderscape", "explorify", "formations_nether", "formations_overworld"
+        )) {
+            helper.assertTrue(registry(access, ChestVariantRule.REGISTRY).keySet().stream()
+                    .anyMatch(id -> id.getPath().startsWith("compat/" + mod + "/")), "No compat chest rules for " + mod);
+        }
+        helper.assertTrue(access.lookupOrThrow(Registries.STRUCTURE).get(TagKey.create(
+                Registries.STRUCTURE, DeeperDelvings.id("compat/dungeons_and_taverns/end_structures")
+        )).isPresent(), "Compat structure tag did not load");
         helper.succeed();
     }
 
