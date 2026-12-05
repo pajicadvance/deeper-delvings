@@ -25,8 +25,6 @@ An ID list cannot contain both tags and IDs. To match a tag and some extra IDs, 
 
 Chest variant rules, ore size overrides and spawn multiplier overrides have an optional `priority` field, which is an integer that defaults to `1000`. When several files match the same chest, vein or entry, the file with the highest priority applies. Files with the same priority are ordered by file ID.
 
-The built-in chest variant rules use the default priority. To take precedence over them, use a priority above `1000`. To only apply where no other file matches, use a priority below `1000`.
-
 ## Bonus chests
 
 Bonus chests place extra loot chests at random enclosed spots inside a structure. Files go in `data/<namespace>/deeper_delvings/bonus_chest/`.
@@ -131,7 +129,6 @@ Chest variant rules replace the chests and chest minecarts generated in structur
 - A rule applies only when every condition it sets matches.
 - `structures` matches containers placed during structure generation. `features` matches containers during placed feature generation.
 - `loot_tables` matches a container by its loot table. This also works for structures from other mods, as long as they keep the vanilla loot tables. A rule with only `loot_tables` applies everywhere that loot table appears.
-- Rules are checked from the highest `priority` down, and then by file ID. The first rule that matches wins, so a more specific rule needs a higher priority than a general one.
 - A rule never replaces a block or entity that is not in its `replace` or `replace_minecarts` list.
 - The new chest keeps the loot table, seed, facing, chest type and waterlogged state of the old one where it has those properties.
 

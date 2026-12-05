@@ -68,6 +68,10 @@ Mossy deepslate counterparts of the vanilla mossy blocks - mossy cobbled deepsla
 
 Chests and chest minecarts from other mods can be used in place of any chest variant by setting their IDs in the config. Each variant is disabled when all features that use it are disabled.
 
+![chest_variants_overworld](https://raw.githubusercontent.com/pajicadvance/deeper-delvings/refs/heads/main/images/chest_variants_overworld.webp)
+
+![chest_variants_nether_end](https://raw.githubusercontent.com/pajicadvance/deeper-delvings/refs/heads/main/images/chest_variants_nether_end.webp)
+
 ## Other features
 
 - **Bonus chests**: Place extra loot chests at random enclosed spots inside structures. Woodland mansions and ocean monuments are supported out of the box, but disabled by default. Data packs can add bonus chests to any structure, see data-driven features.
